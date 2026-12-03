@@ -1,0 +1,33 @@
+@startuml
+class AplicacionDeportiva
+abstract class Formulario
+class PanelOperaciones
+class PanelTorneos
+class PanelIndicadores
+class Lienzo
+class IndicadoresDeportivos
+class ClubDeportivo
+interface IPersistenciaClub
+class GestorDeportivo
+class GestorTorneos
+class GestorCompetencias
+class GestorReportes
+class HistorialTorneo
+AplicacionDeportiva ..> IPersistenciaClub
+AplicacionDeportiva ..> ClubDeportivo
+AplicacionDeportiva ..> PanelOperaciones
+AplicacionDeportiva ..> PanelTorneos
+AplicacionDeportiva ..> PanelIndicadores
+PanelOperaciones --|> Formulario
+PanelTorneos --|> Formulario
+Formulario --> ClubDeportivo
+PanelOperaciones ..> GestorDeportivo
+PanelOperaciones ..> GestorCompetencias
+PanelTorneos ..> GestorTorneos
+PanelTorneos ..> HistorialTorneo
+PanelIndicadores *-- Lienzo
+PanelIndicadores --> IndicadoresDeportivos
+IndicadoresDeportivos --> ClubDeportivo
+IndicadoresDeportivos ..> GestorReportes
+IndicadoresDeportivos ..> GestorTorneos
+@enduml

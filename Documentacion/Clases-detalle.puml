@@ -1,0 +1,2083 @@
+@startuml
+hide empty members
+set namespaceSeparator none
+class "consola.AplicacionAdministrador" as consola_AplicacionAdministrador {
++AplicacionAdministrador()
++main(String[]) : void
+}
+class "consola.AplicacionEmpleado" as consola_AplicacionEmpleado {
++AplicacionEmpleado()
++main(String[]) : void
+}
+class "consola.AplicacionSocio" as consola_AplicacionSocio {
++AplicacionSocio()
++main(String[]) : void
+}
+class "consola.ConsolaAdministrador" as consola_ConsolaAdministrador {
+-admin : Administrador
++ConsolaAdministrador(ClubDeportivo, Administrador)
+-leerTexto(String) : String
+-elegirEnum(String, T[]) : T
+-mostrarDetalle(Torneo) : void
+-leerOpcion(String, int) : int
+-crearTorneo() : void
+-listarTorneos() : void
++mostrarMenu() : void
+-consultarVentas() : void
+}
+abstract class "consola.ConsolaBase" as consola_ConsolaBase {
+#club : ClubDeportivo
+#ENTRADA : Scanner
+#ConsolaBase(ClubDeportivo)
+#pedirCadena(String) : String
+#pedirEntero(String) : int
+#pedirFecha(String) : LocalDate
++mostrarMenu() : void
+}
+class "consola.ConsolaEncuentros" as consola_ConsolaEncuentros {
++ConsolaEncuentros(ClubDeportivo)
+-leerTexto(String) : String
+-mostrarParticipantes(HistorialTorneo, EncuentroTorneo) : void
+-registrarVictoria(HistorialTorneo) : void
+-registrarEmpate(HistorialTorneo) : void
+-programarEncuentro(HistorialTorneo) : void
++mostrarMenu() : void
+}
+class "consola.ConsolaEntrenador" as consola_ConsolaEntrenador {
+-entrenador : Entrenador
++ConsolaEntrenador(ClubDeportivo, Entrenador)
++mostrarMenu() : void
+}
+class "consola.ConsolaFisioterapeuta" as consola_ConsolaFisioterapeuta {
+-fisio : Fisioterapeuta
++ConsolaFisioterapeuta(ClubDeportivo, Fisioterapeuta)
++mostrarMenu() : void
+}
+class "consola.ConsolaOperaciones" as consola_ConsolaOperaciones {
+-persona : Persona
++ConsolaOperaciones(ClubDeportivo, Persona)
+-nombre(Object) : String
+-elegir(List<T>) : T
+-buscarSocio() : Socio
+-hora() : LocalTime
+-socios() : List<Socio>
+-equipo() : Equipo
+-partidos() : List<Partido>
+-deporte() : Deporte
+-entrenador(int, Entrenador) : void
+-socio(int) : void
+-administrador(int) : void
+-empleado(int) : void
+-dinero() : double
+-productoNuevo() : Producto
++mostrarMenu() : void
+}
+class "consola.ConsolaParticipacion" as consola_ConsolaParticipacion {
+-persona : Persona
++ConsolaParticipacion(ClubDeportivo, Persona)
+-elegirTorneo() : Torneo
+-inscribir() : void
++mostrarMenu() : void
+-comprar() : void
+}
+class "consola.ConsolaPrincipal" as consola_ConsolaPrincipal {
+-club : ClubDeportivo
++ConsolaPrincipal()
+-abrirConsola(Persona) : void
+-iniciarSesion(String) : void
++iniciar(String) : void
++main(String[]) : void
+}
+class "consola.ConsolaSocio" as consola_ConsolaSocio {
+-socio : Socio
++ConsolaSocio(ClubDeportivo, Socio)
++mostrarMenu() : void
+}
+class "consola.VistaHistorialTorneo" as consola_VistaHistorialTorneo {
++VistaHistorialTorneo()
++mostrar(Torneo) : void
+-mostrarPosiciones(Torneo) : void
+}
+class "excepciones.ClubException" as excepciones_ClubException {
+-serialVersionUID : long
++ClubException(String)
++ClubException(String, Throwable)
+}
+class "excepciones.InscripcionException" as excepciones_InscripcionException {
+-serialVersionUID : long
++InscripcionException(String)
+}
+class "excepciones.InventarioException" as excepciones_InventarioException {
+-serialVersionUID : long
++InventarioException(String)
+}
+class "excepciones.ParticipacionException" as excepciones_ParticipacionException {
+-serialVersionUID : long
++ParticipacionException(String)
+}
+class "excepciones.ReservaException" as excepciones_ReservaException {
+-serialVersionUID : long
++ReservaException(String)
+}
+class "excepciones.TurnoException" as excepciones_TurnoException {
+-serialVersionUID : long
++TurnoException(String)
+}
+class "excepciones.VentaException" as excepciones_VentaException {
+-serialVersionUID : long
++VentaException(String)
+}
+class "interfaz.AplicacionDeportiva" as interfaz_AplicacionDeportiva {
++AplicacionDeportiva()
+-ingresar(ClubDeportivo) : Persona
++crearPanel(ClubDeportivo, Persona) : JTabbedPane
+-iniciar() : void
++main(String[]) : void
+}
+abstract class "interfaz.Formulario" as interfaz_Formulario {
+#club : ClubDeportivo
+#persona : Persona
+#detalle : JTextArea
+-acciones : JPanel
+#Formulario(ClubDeportivo, Persona)
+#pedirCadena(String) : String
+#mostrar(Object) : void
+#boton(String, Formulario.Accion) : void
+#pedirEntero(String) : int
+#pedirFecha(String) : LocalDate
+#seleccionar(String, List<T>, Function<T, String>) : T
+}
+interface "interfaz.Formulario.Accion" as interfaz_Formulario_Accion {
++ejecutar() : void
+}
+class "interfaz.PanelIndicadores" as interfaz_PanelIndicadores {
+-club : ClubDeportivo
+-indicadores : IndicadoresDeportivos
+-equipos : JComboBox<Equipo>
+-tipo : JComboBox<IndicadoresDeportivos.Tipo>
+-desde : JTextField
+-hasta : JTextField
+-lienzo : PanelIndicadores.Lienzo
+~PanelIndicadores(ClubDeportivo)
+-actualizar() : void
+}
+class "interfaz.PanelIndicadores.Lienzo" as interfaz_PanelIndicadores_Lienzo {
+-resultados : Map<IndicadoresDeportivos.Resultado, Integer>
+-asistencia : Map<LocalDate, Integer>
+-mensaje : String
+-colores : Color[]
+-Lienzo()
+#paintComponent(Graphics) : void
+}
+class "interfaz.PanelOperaciones" as interfaz_PanelOperaciones {
+~PanelOperaciones(ClubDeportivo, Persona)
+-inscribirEquipo() : void
+-nombre(Object) : String
+-elegir(List<T>) : T
+-buscarSocio() : Socio
+-hora() : LocalTime
+-socios() : List<Socio>
+-equipo() : Equipo
+-partidos() : List<Partido>
+-deporte() : Deporte
+-crearEquipo() : void
+-retirarJugador() : void
+-entrenador(int, Entrenador) : void
+-inscribirAcademia() : void
+-practica() : void
+-ranking() : void
+-misEntrenamientos() : void
+-miHistorial() : void
+-misEquipos() : void
+-clasificacion() : void
+-agregarJugador() : void
+-bajaEquipo() : void
+-crearCompetencia() : void
+-partidoOficial() : void
+-reporte() : void
+-rival() : void
+-fases() : void
+}
+class "interfaz.PanelTorneos" as interfaz_PanelTorneos {
+~PanelTorneos(ClubDeportivo, Persona)
+-leerTexto(String) : String
+-elegirEnum(String, T[]) : T
+-mostrarDetalle(Torneo) : void
+-historial(Torneo) : void
+-elegirTorneo() : Torneo
+-inscribir() : void
+-mostrarParticipantes(HistorialTorneo, EncuentroTorneo) : void
+-registrarVictoria(HistorialTorneo) : void
+-registrarEmpate(HistorialTorneo) : void
+-mostrarPosiciones(Torneo) : void
+-leerOpcion(String, int) : int
+-programarEncuentro(HistorialTorneo) : void
+-crearTorneo() : void
+-listarTorneos() : void
+-premios() : void
+-externo() : void
+-misPremios() : void
+}
+class "logica.ClubDeportivo" as logica_ClubDeportivo {
+-serialVersionUID : long
+-nombre : String
+-nit : String
+-direccion : String
+-horaApertura : LocalTime
+-horaCierre : LocalTime
+-usuarios : GestorUsuarios
+-instalaciones : GestorInstalaciones
+-deportivo : GestorDeportivo
+-competencias : GestorCompetencias
+-comercio : GestorComercio
+-personal : GestorPersonal
+-reportes : GestorReportes
+-torneos : GestorTorneos
++ClubDeportivo(String, String, String, LocalTime, LocalTime)
++getGestorUsuarios() : GestorUsuarios
++getGestorCompetencias() : GestorCompetencias
++getGestorInstalaciones() : GestorInstalaciones
++getGestorPersonal() : GestorPersonal
++getGestorComercio() : GestorComercio
+-validar(boolean, String) : void
++getGestorReportes() : GestorReportes
++getGestorTorneos() : GestorTorneos
++getGestorDeportivo() : GestorDeportivo
++getNombre() : String
++iniciarSesion(String, String) : Persona
+}
+class "logica.GestorComercio" as logica_GestorComercio {
+-serialVersionUID : long
+-tienda : Tienda
+-cafeteria : Cafeteria
+-inventario : Inventario
+-productos : Map<String, Producto>
+-alergenos : List<Alergeno>
+-mensualidades : List<Mensualidad>
+-consecutivoVentas : int
+-pendientes : List<Venta>
+-usuarios : GestorUsuarios
+-sugerencias : List<SugerenciaProducto>
++GestorComercio(Tienda, Cafeteria, GestorUsuarios)
++buscarSnacksConAlergeno(Alergeno) : List<Snack>
++getMensualidades(LocalDate, LocalDate) : List<Mensualidad>
++sugerirProducto(Empleado, Producto) : SugerenciaProducto
++getProductos() : List<Producto>
++getInventario() : Inventario
++getTienda() : Tienda
++getCafeteria() : Cafeteria
++getSugerencias() : List<SugerenciaProducto>
++resolverSugerencia(SugerenciaProducto, Administrador, boolean, String) : void
++resolverSugerencia(SugerenciaProducto, Administrador, boolean) : void
++registrarMensualidad(Socio, YearMonth, ConceptoMensualidad, double) : Mensualidad
++registrarProducto(Producto) : void
++iniciarVenta(PuntoVenta, Persona) : Venta
++consultarIngredientes(Snack) : List<Ingrediente>
++agregarProducto(Venta, Producto, int) : void
++aplicarCodigoDescuento(Venta, String) : void
++finalizarVenta(Venta, double, int) : Venta
++getVentas(LocalDate, LocalDate) : List<Venta>
+-validar(boolean, String) : void
+-copiaLectura(Collection<T>) : List<T>
+-alergenosInformados(Venta) : boolean
+}
+class "logica.GestorCompetencias" as logica_GestorCompetencias {
+-serialVersionUID : long
+-competencias : List<Competencia>
+-instalaciones : GestorInstalaciones
++GestorCompetencias(GestorInstalaciones)
++consultarTabla(Competencia) : List<InscripcionCompetencia>
++inscribirIndividual(Competencia, Socio) : InscripcionCompetencia
++inscribirEquipo(Competencia, Equipo, List<Socio>) : InscripcionCompetencia
++getCompetencias() : List<Competencia>
++registrarResultado(PartidoOficial, int, int) : void
++registrarCompetencia(Competencia) : void
++programarPartido(Competencia, InscripcionCompetencia, String, LocalDate, LocalTime, boolean) : PartidoOficial
++registrarRival(Competencia, String, String) : void
++registrarResultadoExterno(Competencia, String, String, String, int, int) : void
+-validar(boolean, String) : void
+-copiaLectura(Collection<T>) : List<T>
+-abierta(Competencia) : void
+}
+class "logica.GestorDeportivo" as logica_GestorDeportivo {
+-serialVersionUID : long
+-deportes : List<Deporte>
+-equipos : List<Equipo>
+-academias : List<Academia>
+-sesiones : List<SesionEntrenamiento>
+-partidosPractica : List<PartidoPractica>
+-rankings : Map<Deporte, Ranking>
+-instalaciones : GestorInstalaciones
+-partidosInternos : List<PartidoInterno>
+-competencias : GestorCompetencias
++GestorDeportivo(GestorInstalaciones)
+-validarSinCompetencia(Equipo, Socio) : void
++registrarDeporte(Deporte) : void
++registrarAcademia(Academia) : void
+-buscarEquipoDe(Socio, Deporte) : Equipo
++configurarCompetencias(GestorCompetencias) : void
++getDeportes() : List<Deporte>
++getPartidosPractica() : List<PartidoPractica>
++getPartidosInternos() : List<PartidoInterno>
++programarEntrenamiento(Entrenador, LocalDate, LocalTime, int, Instalacion, List<Socio>) : SesionEntrenamiento
++registrarAsistencia(Entrenador, SesionEntrenamiento, Socio, EstadoAsistencia, Integer, String) : void
++programarPartidoInterno(Equipo, Equipo, LocalDate, LocalTime) : PartidoInterno
++registrarEstadistica(Entrenador, Partido, Socio, Map<String, Integer>) : Estadistica
++getAcademias() : List<Academia>
++inscribirEnAcademia(Socio, Academia) : InscripcionAcademia
++programarDobles(List<Socio>, List<Socio>, Deporte, LocalDate, LocalTime) : PartidoPractica
++programarPartidoPractica(Socio, Persona, Deporte, LocalDate, LocalTime) : PartidoPractica
++consultarRanking(Deporte) : List<EntradaRanking>
++crearEquipo(Equipo) : void
++inscribirEnEquipo(Socio, Equipo, String, int) : InscripcionEquipo
++darDeBajaEquipo(Equipo) : void
++retirarJugador(Equipo, Socio) : void
+-validar(boolean, String) : void
++getSesiones() : List<SesionEntrenamiento>
++getEquipos() : List<Equipo>
+-copiaLectura(Collection<T>) : List<T>
+}
+class "logica.GestorInstalaciones" as logica_GestorInstalaciones {
+-serialVersionUID : long
+-instalaciones : List<Instalacion>
+-reservas : List<Reserva>
++GestorInstalaciones()
++registrarInstalacion(Instalacion) : void
++buscarDisponible(Deporte, LocalDate, LocalTime, int, int) : Instalacion
++getInstalaciones() : List<Instalacion>
++consultarDisponibilidad(Deporte, LocalDate) : Map<Instalacion, List<LocalTime>>
++reservar(Socio, Deporte, LocalDate, LocalTime, int, int, ModalidadReserva) : Reserva
++getReservas() : List<Reserva>
++cancelarReserva(Reserva) : void
++salir(Socio) : void
+-validar(boolean, String) : void
++ingresar(Socio, Instalacion) : void
+-copiaLectura(Collection<T>) : List<T>
+}
+class "logica.GestorPersonal" as logica_GestorPersonal {
+-serialVersionUID : long
+-turnos : List<Turno>
+-solicitudes : List<SolicitudCambioTurno>
++MIN_ENTRENADORES : int
++MIN_FISIOTERAPEUTAS : int
+-horaApertura : LocalTime
+-horaCierre : LocalTime
++GestorPersonal(LocalTime, LocalTime)
++coberturaMinimaCumplida(List<Turno>, LocalDate) : boolean
+-contarDisponibles(List<Turno>, LocalDate, LocalTime, boolean) : int
++getTurnos() : List<Turno>
++solicitarCambio(Empleado, Turno, Turno, String) : SolicitudCambioTurno
++getSolicitudes() : List<SolicitudCambioTurno>
++asignarTurno(Turno) : void
++aprobarCambio(SolicitudCambioTurno, Administrador) : void
++rechazarCambio(SolicitudCambioTurno, Administrador, String) : void
+-validar(boolean, String) : void
+-copiaLectura(Collection<T>) : List<T>
+}
+class "logica.GestorReportes" as logica_GestorReportes {
+-serialVersionUID : long
+-comercio : GestorComercio
+-deportivo : GestorDeportivo
+-competencias : GestorCompetencias
++GestorReportes(GestorComercio)
++configurarDeportivo(GestorDeportivo, GestorCompetencias) : void
++consultarAsistencia(Socio, LocalDate, LocalDate) : List<RegistroAsistencia>
++generarReporteVentas(LocalDate, LocalDate) : ReporteVentas
++consultarResultados(LocalDate, LocalDate) : List<Partido>
+}
+class "logica.GestorTorneos" as logica_GestorTorneos {
+-serialVersionUID : long
+-torneos : List<Torneo>
+-club : ClubDeportivo
+-bonos : List<BonoTorneo>
+-premiosEntregados : List<String>
+-premiosDinero : Map<String, Map<String, Double>>
++GestorTorneos()
++configurarClub(ClubDeportivo) : void
+-esPreferencial(ClubDeportivo, Torneo, List<Persona>, Equipo) : boolean
++consultarRecaudo(String) : double
++registrarTorneo(Torneo) : void
++inscribir(ClubDeportivo, String, String, String, List<Persona>, Equipo) : InscripcionTorneo
++buscarTorneo(String) : Torneo
++entregarBonos(String, double) : void
++entregarPremiosDinero(String) : Map<String, Double>
++consultarBonos(Persona) : List<BonoTorneo>
++consultarPremiosDinero(String) : Map<String, Double>
++finalizarTorneo(String) : void
++iniciarTorneo(String) : void
++liberarCuposPreferenciales(String) : void
++getTorneos() : List<Torneo>
+}
+class "logica.GestorUsuarios" as logica_GestorUsuarios {
+-serialVersionUID : long
+-personas : Map<String, Persona>
++GestorUsuarios()
++registrarEmpleado(Empleado) : void
++autenticar(String, String) : Persona
+-registrar(Persona) : void
++getFisioterapeutas() : List<Fisioterapeuta>
++sancionar(Socio, String, TipoSancion, LocalDate, LocalDate, Deporte) : Sancion
++darDeBajaSocio(String) : void
++buscarPersona(String) : Persona
++registrarExterno(ParticipanteExterno) : void
++buscarSocio(String) : Socio
++getEntrenadores() : List<Entrenador>
++registrarSocio(Socio) : void
++getPersonas() : List<Persona>
+-validar(boolean, String) : void
+-copiaLectura(Collection<T>) : List<T>
+}
+class "logica.ReporteVentas" as logica_ReporteVentas {
+-serialVersionUID : long
+-fechaInicio : LocalDate
+-fechaFin : LocalDate
+-totalesPorRubro : Map<Rubro, Double>
+-totalesPorMes : Map<YearMonth, Map<Rubro, Double>>
+-transacciones : int
++ReporteVentas(LocalDate, LocalDate)
++estaVacio() : boolean
++getTotal() : double
++getTransacciones() : int
++getTotalesPorRubro() : Map<Rubro, Double>
++getTotalesPorMes() : Map<YearMonth, Map<Rubro, Double>>
+-redondearDinero(double) : double
+-validar(boolean, String) : void
++agregar(Rubro, YearMonth, double) : void
+}
+abstract class "modelo.actividades.Estadistica" as modelo_actividades_Estadistica {
+-serialVersionUID : long
+#fechaRegistro : LocalDate
+-jugador : Socio
+-partido : Partido
+-valores : Map<String, Integer>
+#Estadistica(Socio, Partido, Map<String, Integer>)
+-validar(boolean, String) : void
++getJugador() : Socio
++getPartido() : Partido
+#valor(String) : int
++calcularPuntosRanking() : int
++getValores() : Map<String, Integer>
+}
+class "modelo.actividades.EstadisticaBaloncesto" as modelo_actividades_EstadisticaBaloncesto {
+-serialVersionUID : long
+-puntos : int
+-rebotes : int
++EstadisticaBaloncesto(Socio, Partido, Map<String, Integer>)
++calcularPuntosRanking() : int
+}
+class "modelo.actividades.EstadisticaFutbol" as modelo_actividades_EstadisticaFutbol {
+-serialVersionUID : long
+-goles : int
+-asistencias : int
++EstadisticaFutbol(Socio, Partido, Map<String, Integer>)
++calcularPuntosRanking() : int
+}
+class "modelo.actividades.EstadisticaIndividual" as modelo_actividades_EstadisticaIndividual {
+-serialVersionUID : long
+-puntosAnotados : int
+-gano : boolean
+-cambioRanking : Integer
++EstadisticaIndividual(Socio, Partido, Map<String, Integer>)
++calcularPuntosRanking() : int
++setCambioRanking(int) : void
+}
+class "modelo.actividades.EstadisticaVoleibol" as modelo_actividades_EstadisticaVoleibol {
+-serialVersionUID : long
+-aces : int
+-bloqueos : int
++EstadisticaVoleibol(Socio, Partido, Map<String, Integer>)
++calcularPuntosRanking() : int
+}
+abstract class "modelo.actividades.Evento" as modelo_actividades_Evento {
+-serialVersionUID : long
+-id : String
+-fecha : LocalDate
+-horaInicio : LocalTime
+-duracionMinutos : int
+-instalacion : Instalacion
+#Evento(String, LocalDate, LocalTime, int, Instalacion)
++getHoraInicio() : LocalTime
++getHoraFin() : LocalTime
+-validar(boolean, String) : void
++getFecha() : LocalDate
++bloqueaInstalacion() : boolean
+-textoRequerido(String) : String
++seTraslapaCon(LocalDate, LocalTime, LocalTime) : boolean
++getInstalacion() : Instalacion
+-enteroPositivo(int) : int
++getId() : String
+}
+class "modelo.actividades.Instalacion" as modelo_actividades_Instalacion {
+-serialVersionUID : long
+-codigo : String
+-nombre : String
+-capacidadMaxima : int
+-horaApertura : LocalTime
+-horaCierre : LocalTime
+-enMantenimiento : boolean
+-techada : boolean
+-deporte : Deporte
+-ocupaciones : List<Evento>
++Instalacion(String, String, int, LocalTime, LocalTime, Deporte)
++getDeporte() : Deporte
++estaDisponible(LocalDate, LocalTime, LocalTime) : boolean
++admiteCantidad(int) : boolean
++agregarOcupacion(Evento) : void
++setEnMantenimiento(boolean) : void
++isEnMantenimiento() : boolean
++getHoraApertura() : LocalTime
++getHoraCierre() : LocalTime
++getOcupaciones() : List<Evento>
++setTechada(boolean) : void
++restringeBebidaCaliente() : boolean
+-validar(boolean, String) : void
++getCodigo() : String
++getNombre() : String
+-textoRequerido(String) : String
+-copiaLectura(Collection<T>) : List<T>
++liberar(Evento) : void
+-enteroPositivo(int) : int
+}
+abstract class "modelo.actividades.Partido" as modelo_actividades_Partido {
+-serialVersionUID : long
+-estado : EstadoPartido
+-marcadorPropio : int
+-marcadorRival : int
+-participantes : List<Socio>
+-estadisticas : List<Estadistica>
+#Partido(String, LocalDate, LocalTime, int, Instalacion)
++getDeporte() : Deporte
++getParticipantes() : List<Socio>
++getResultado() : Resultado
++quitarParticipante(Socio) : void
++agregarParticipante(Socio) : void
++registrarResultado(int, int) : void
++participo(Socio) : boolean
+-validar(boolean, String) : void
++getMarcadorPropio() : int
++getMarcadorRival() : int
++getEstado() : EstadoPartido
++bloqueaInstalacion() : boolean
+#validarAlineacion() : void
+#cumplirSuspensiones() : void
+#validarRegistroEstadisticas() : void
+-copiaLectura(Collection<T>) : List<T>
++agregarEstadistica(Estadistica) : void
++getEstadisticas() : List<Estadistica>
++cancelar() : void
++registrarTarjetas(Socio, int, int) : void
+}
+class "modelo.actividades.PartidoInterno" as modelo_actividades_PartidoInterno {
+-serialVersionUID : long
+-local : Equipo
+-visitante : Equipo
+-alineacion : Map<Socio, Equipo>
++PartidoInterno(String, Equipo, Equipo, LocalDate, LocalTime, Instalacion)
++getDeporte() : Deporte
++agregarParticipante(Socio) : void
++getEquipoDe(Socio) : Equipo
++getVisitante() : Equipo
+#validarAlineacion() : void
+#cumplirSuspensiones() : void
+#validarRegistroEstadisticas() : void
++registrarTarjetas(Socio, int, int) : void
++getLocal() : Equipo
+}
+class "modelo.actividades.PartidoOficial" as modelo_actividades_PartidoOficial {
+-serialVersionUID : long
+-rival : String
+-escenario : String
+-fase : String
+-esLocal : boolean
+-competencia : Competencia
+-inscripcion : InscripcionCompetencia
++PartidoOficial(String, Competencia, InscripcionCompetencia, String, LocalDate, LocalTime, boolean, Instalacion)
++getDeporte() : Deporte
++getCompetencia() : Competencia
++agregarParticipante(Socio) : void
++getPuntosObtenidos() : int
++getFase() : String
++setFase(String) : void
++getRival() : String
++isEsLocal() : boolean
++getEscenario() : String
++setEscenario(String) : void
+-validar(boolean, String) : void
++getInscripcion() : InscripcionCompetencia
+-textoRequerido(String) : String
+#validarAlineacion() : void
+#cumplirSuspensiones() : void
+#validarRegistroEstadisticas() : void
++registrarTarjetas(Socio, int, int) : void
+}
+class "modelo.actividades.PartidoPractica" as modelo_actividades_PartidoPractica {
+-serialVersionUID : long
+-nivelesVerificados : boolean
+-rival : Persona
+-deporte : Deporte
+-ladoPropio : List<Socio>
+-cambiosRanking : Map<Socio, Integer>
++PartidoPractica(String, List<Socio>, List<Socio>, Deporte, LocalDate, LocalTime, Instalacion)
++PartidoPractica(String, Socio, Persona, Deporte, LocalDate, LocalTime, Instalacion)
++getDeporte() : Deporte
++quitarParticipante(Socio) : void
++agregarParticipante(Socio) : void
+-validar(boolean, String) : void
++gano(Socio) : boolean
++incluyeEntrenador() : boolean
++isNivelesVerificados() : boolean
++cambioRanking(Socio, Ranking) : int
+}
+class "modelo.actividades.RegistroAsistencia" as modelo_actividades_RegistroAsistencia {
+-serialVersionUID : long
+-jugador : Socio
+-estado : EstadoAsistencia
+-notaDesempeno : Integer
+-comentario : String
++RegistroAsistencia(Socio, EstadoAsistencia, Integer, String)
++getNotaDesempeno() : Integer
++getComentario() : String
++tieneNota() : boolean
+-validar(boolean, String) : void
++getEstado() : EstadoAsistencia
++getJugador() : Socio
+}
+class "modelo.actividades.Reserva" as modelo_actividades_Reserva {
+-serialVersionUID : long
+-socio : Socio
+-cantidadJugadores : int
+-modalidad : ModalidadReserva
+-estado : EstadoReserva
++Reserva(String, Socio, LocalDate, LocalTime, int, Instalacion, int, ModalidadReserva)
++getModalidad() : ModalidadReserva
++getSocio() : Socio
++getCantidadJugadores() : int
++getEstado() : EstadoReserva
++bloqueaInstalacion() : boolean
++cancelar() : void
+}
+class "modelo.actividades.SesionEntrenamiento" as modelo_actividades_SesionEntrenamiento {
+-serialVersionUID : long
+-objetivo : String
+-cancelada : boolean
+-convocadosPorEquipo : Map<Equipo, List<Socio>>
+-entrenador : Entrenador
+-convocados : List<Socio>
+-registros : Map<Socio, RegistroAsistencia>
++SesionEntrenamiento(String, LocalDate, LocalTime, int, Instalacion, Entrenador, List<Socio>)
++getEntrenador() : Entrenador
++getConvocados() : List<Socio>
++registrarAsistencia(Socio, EstadoAsistencia, Integer, String) : RegistroAsistencia
++estaConvocado(Socio) : boolean
++registrarEquipos(List<Equipo>) : void
++setObjetivo(String) : void
+-validar(boolean, String) : void
++bloqueaInstalacion() : boolean
++getRegistros() : List<RegistroAsistencia>
++perteneceAlEquipo(Socio, Equipo) : boolean
+-textoRequerido(String) : String
+-copiaLectura(Collection<T>) : List<T>
++cancelar() : void
+}
+class "modelo.comercio.Alergeno" as modelo_comercio_Alergeno {
+-serialVersionUID : long
+-nombre : String
+-descripcion : String
++Alergeno(String, String)
++getDescripcion() : String
++getNombre() : String
+-textoRequerido(String) : String
+}
+class "modelo.comercio.ArticuloDeportivo" as modelo_comercio_ArticuloDeportivo {
+-serialVersionUID : long
+-marca : String
+-categoria : String
+-talla : String
++ArticuloDeportivo(String, String, double, String, String)
++getCategoria() : String
++setCategoria(String) : void
++getRubro() : Rubro
++getMarca() : String
++getTalla() : String
+}
+class "modelo.comercio.Bebida" as modelo_comercio_Bebida {
+-serialVersionUID : long
+-caliente : boolean
++Bebida(String, String, double, boolean)
++getRubro() : Rubro
++isCaliente() : boolean
+}
+class "modelo.comercio.BonoTorneo" as modelo_comercio_BonoTorneo {
+-serialVersionUID : long
+-codigo : String
+-propietario : Persona
+-porcentaje : double
+-venta : String
++BonoTorneo(String, Persona, double)
++getPorcentaje() : double
++isUsado() : boolean
++getCodigo() : String
++validarUso(Persona) : void
++getPropietario() : Persona
++getVenta() : String
++consumir(Venta) : void
+}
+class "modelo.comercio.Cafeteria" as modelo_comercio_Cafeteria {
+-serialVersionUID : long
++TASA_IMPOCONSUMO : double
++PROPINA_SUGERIDA : double
++Cafeteria(Ubicacion)
++admiteProducto(Producto) : boolean
++admitePropina() : boolean
+-redondearDinero(double) : double
++calcularDescuento(Persona, double) : double
++calcularImpuesto(double) : double
++sugerirPropina(double) : double
+-validar(boolean, String) : void
+}
+class "modelo.comercio.CuentaFidelizacion" as modelo_comercio_CuentaFidelizacion {
+-serialVersionUID : long
+-puntos : int
++PESOS_POR_PUNTO : int
++VALOR_PUNTO : int
++CuentaFidelizacion()
++getPuntos() : int
+-redondearDinero(double) : double
++puedeRedimir(int) : boolean
++acumular(double) : int
++redimir(int) : double
+}
+class "modelo.comercio.Ingrediente" as modelo_comercio_Ingrediente {
+-serialVersionUID : long
+-nombre : String
+-alergenos : List<Alergeno>
++Ingrediente(String, List<Alergeno>)
++getAlergenos() : List<Alergeno>
++getNombre() : String
+-textoRequerido(String) : String
+-copiaLectura(Collection<T>) : List<T>
+}
+class "modelo.comercio.ItemVenta" as modelo_comercio_ItemVenta {
+-serialVersionUID : long
+-producto : Producto
+-cantidad : int
+-precioUnitario : double
++ItemVenta(Producto, int)
++getProducto() : Producto
++getCantidad() : int
++getSubtotal() : double
+-redondearDinero(double) : double
+-enteroPositivo(int) : int
+}
+class "modelo.comercio.Mensualidad" as modelo_comercio_Mensualidad {
+-serialVersionUID : long
+-socio : Socio
+-academia : Academia
+-periodo : YearMonth
+-concepto : ConceptoMensualidad
+-valor : double
+-fechaPago : LocalDate
++Mensualidad(Socio, YearMonth, ConceptoMensualidad, double)
++getSocio() : Socio
+-redondearDinero(double) : double
++getRubro() : Rubro
++getPeriodo() : YearMonth
++getConcepto() : ConceptoMensualidad
++getValor() : double
++getFechaPago() : LocalDate
+}
+abstract class "modelo.comercio.Producto" as modelo_comercio_Producto {
+-serialVersionUID : long
+-codigo : String
+-nombre : String
+-precio : double
+#Producto(String, String, double)
++getPrecio() : double
+-redondearDinero(double) : double
++getRubro() : Rubro
++getCodigo() : String
++getNombre() : String
+-textoRequerido(String) : String
+}
+abstract class "modelo.comercio.PuntoVenta" as modelo_comercio_PuntoVenta {
+-serialVersionUID : long
+-nombre : String
+-ubicacion : Ubicacion
+#ventas : List<Venta>
+#PuntoVenta(String, Ubicacion)
++getUbicacion() : Ubicacion
++admiteProducto(Producto) : boolean
++admitePropina() : boolean
++calcularDescuento(Persona, double) : double
++calcularImpuesto(double) : double
++registrarVenta(Venta) : void
++getVentas() : List<Venta>
+-validar(boolean, String) : void
++getNombre() : String
+-copiaLectura(Collection<T>) : List<T>
+}
+class "modelo.comercio.Snack" as modelo_comercio_Snack {
+-serialVersionUID : long
+-calorias : int
+-ingredientes : List<Ingrediente>
++Snack(String, String, double, int, List<Ingrediente>)
++getAlergenos() : List<Alergeno>
++getRubro() : Rubro
++getIngredientes() : List<Ingrediente>
++contieneAlergeno(Alergeno) : boolean
+-validar(boolean, String) : void
+-copiaLectura(Collection<T>) : List<T>
+}
+class "modelo.comercio.SugerenciaProducto" as modelo_comercio_SugerenciaProducto {
+-serialVersionUID : long
+-observacion : String
+-producto : Producto
+-autor : Empleado
+-estado : EstadoSolicitud
+-revisadaPor : Administrador
++SugerenciaProducto(Producto, Empleado)
++getObservacion() : String
++getProducto() : Producto
++getAutor() : Empleado
++getEstado() : EstadoSolicitud
++getRevisadaPor() : Administrador
++resolver(Administrador, boolean, String) : void
++resolver(Administrador, boolean) : void
+}
+class "modelo.comercio.Tienda" as modelo_comercio_Tienda {
+-serialVersionUID : long
++TASA_IVA : double
++DESCUENTO_EMPLEADO : double
++DESCUENTO_SOCIO : double
++Tienda(Ubicacion)
++admiteProducto(Producto) : boolean
++admitePropina() : boolean
+-redondearDinero(double) : double
++calcularDescuento(Persona, double) : double
++calcularImpuesto(double) : double
+-validar(boolean, String) : void
+}
+class "modelo.comercio.Venta" as modelo_comercio_Venta {
+-serialVersionUID : long
+-bono : BonoTorneo
+-numero : String
+-fechaHora : LocalDateTime
+-subtotal : double
+-descuento : double
+-impuesto : double
+-propina : double
+-valorRedimido : double
+-totalPagado : double
+-puntosRedimidos : int
+-puntosGanados : int
+-alergenosInformados : boolean
+-cerrada : boolean
+-codigoCompartido : boolean
+-porcentajeCodigo : double
+-comprador : Persona
+-puntoVenta : PuntoVenta
+-items : List<ItemVenta>
++Venta(String, Persona, PuntoVenta)
++getItems() : List<ItemVenta>
++requiereInfoAlergenos() : boolean
++marcarAlergenosInformados() : void
++aplicarBono(BonoTorneo) : void
++calcularTotales(PuntoVenta) : void
++getSubtotal() : double
++getDescuento() : double
++getImpuesto() : double
++getNumero() : String
++getTotalPagado() : double
++getPuntosGanados() : int
+-redondearDinero(double) : double
++isCerrada() : boolean
++getPuntoVenta() : PuntoVenta
+-validar(boolean, String) : void
++getFechaHora() : LocalDateTime
+-copiaLectura(Collection<T>) : List<T>
++getComprador() : Persona
++getBono() : BonoTorneo
+-abierta() : void
++aplicarCodigoCompartido() : void
++agregarItem(Producto, int) : void
++aplicarPropina(double) : void
++redimirPuntos(int, double) : void
++getBaseFidelizacion() : double
++cerrar() : void
++isAlergenosInformados() : boolean
++getPropina() : double
++setPuntosGanados(int) : void
++aplicarCodigoEmpleado(Empleado) : void
++getPuntosRedimidos() : int
++getValorRedimido() : double
+}
+class "modelo.competencias.Competencia" as modelo_competencias_Competencia {
+-serialVersionUID : long
+-codigo : String
+-limiteAmarillas : int
+-nombre : String
+-organizador : String
+-categoria : Categoria
+-formato : FormatoCompetencia
+-estado : EstadoCompetencia
+-fechaInicio : LocalDate
+-fechaFin : LocalDate
+-cierreInscripciones : LocalDate
+-puntosVictoria : int
+-puntosEmpate : int
+-puntosDerrota : int
+-deporte : Deporte
+-ranking : Ranking
+-posiciones : Map<String, PosicionCompetencia>
+-resultadosRegistrados : Set<String>
+-eliminacionIniciada : boolean
+-crucesRealizados : Set<String>
+-inscripciones : List<InscripcionCompetencia>
+-partidos : List<PartidoOficial>
++Competencia(String, String, String, Deporte, Categoria, FormatoCompetencia, LocalDate, LocalDate, LocalDate)
++getDeporte() : Deporte
++getCategoria() : Categoria
++getFechaInicio() : LocalDate
++getFechaFin() : LocalDate
++nombreDe(InscripcionCompetencia) : String
++getPartidos() : List<PartidoOficial>
++getClasificacionCompleta() : List<PosicionCompetencia>
++asignarGrupo(String, String) : void
++iniciarEliminacion(int) : void
++finalizar() : void
++getFaseActual() : String
++puntosMarcador(int, int) : int
++getLimiteAmarillas() : int
+-validar(boolean, String) : void
++getInscripciones() : List<InscripcionCompetencia>
++getCodigo() : String
++getEstado() : EstadoCompetencia
+-textoRequerido(String) : String
+-copiaLectura(Collection<T>) : List<T>
++registrarParticipante(String, String) : void
+-prepararTabla() : void
++puntosPor(Resultado) : int
++validarEnfrentamiento(String, String) : void
++validarMarcador(int, int) : void
+-claveCruce(String, String) : String
++inscripcionesAbiertas(LocalDate) : boolean
++agregarInscripcion(InscripcionCompetencia) : void
++agregarPartido(PartidoOficial) : void
++getTablaPosiciones() : List<InscripcionCompetencia>
++getFormato() : FormatoCompetencia
++setLimiteAmarillas(int) : void
++getRanking() : Ranking
++tieneParticipante(String) : boolean
++contabilizar(String, String, String, int, int) : void
++validarResultadoNuevo(String, String, String, int, int) : void
+}
+class "modelo.competencias.EntradaRanking" as modelo_competencias_EntradaRanking {
+-serialVersionUID : long
+-jugador : Socio
+-historialPuntos : List<Integer>
+-partidosJugados : int
+-puntosRanking : int
+-acumulados : Map<String, Integer>
++EntradaRanking(Socio)
++getPuntosRanking() : int
++getAcumulados() : Map<String, Integer>
++getHistorialPuntos() : List<Integer>
+-validar(boolean, String) : void
++getJugador() : Socio
++acumular(Estadistica) : void
++getPartidosJugados() : int
+}
+class "modelo.competencias.InscripcionCompetencia" as modelo_competencias_InscripcionCompetencia {
+-serialVersionUID : long
+-fechaInscripcion : LocalDate
+-puntosAcumulados : int
+-partidosJugados : int
+-eliminada : boolean
+-competencia : Competencia
+-equipo : Equipo
+-jugador : Socio
+-nomina : List<Socio>
++InscripcionCompetencia(Competencia, Equipo, Socio, List<Socio>)
++getCompetencia() : Competencia
++estaEnNomina(Socio) : boolean
++isEliminada() : boolean
++getEquipo() : Equipo
++getJugador() : Socio
+-copiaLectura(Collection<T>) : List<T>
++sumarPuntos(int) : void
++getPuntosAcumulados() : int
++getPartidosJugados() : int
++getNomina() : List<Socio>
++eliminar() : void
+}
+class "modelo.competencias.PosicionCompetencia" as modelo_competencias_PosicionCompetencia {
+-serialVersionUID : long
+-nombre : String
+-grupo : String
+-puntos : int
+-jugados : int
+-aFavor : int
+-enContra : int
+-eliminada : boolean
++PosicionCompetencia(String, String)
++getDiferencia() : int
++getJugados() : int
++getPuntos() : int
++getGrupo() : String
++isEliminada() : boolean
++getNombre() : String
+~eliminar() : void
+~agregar(int, int, int) : void
+}
+class "modelo.competencias.Ranking" as modelo_competencias_Ranking {
+-serialVersionUID : long
+-deporte : Deporte
+-ultimaActualizacion : LocalDate
+-entradas : Map<Socio, EntradaRanking>
+-procesadas : Set<Estadistica>
++Ranking(Deporte)
+-validar(boolean, String) : void
++actualizar(Estadistica) : void
++getEntrada(Socio) : EntradaRanking
++getPosiciones() : List<EntradaRanking>
+}
+class "modelo.deportes.Academia" as modelo_deportes_Academia {
+-serialVersionUID : long
+-nombre : String
+-horario : String
+-nivelMinimo : int
+-nivelMaximo : int
+-cupoMaximo : int
+-valorMensualidad : double
+-deporte : Deporte
+-entrenador : Entrenador
+-inscripciones : List<InscripcionAcademia>
++Academia(String, Deporte, Entrenador, int, int, int, String, double)
++getDeporte() : Deporte
++inscribir(Socio, LocalDate) : InscripcionAcademia
++getEntrenador() : Entrenador
+-redondearDinero(double) : double
+-validar(boolean, String) : void
++getNombre() : String
+-enteroPositivo(int) : int
++tieneCupo() : boolean
++admiteNivel(int) : boolean
++getValorMensualidad() : double
+}
+class "modelo.deportes.Deporte" as modelo_deportes_Deporte {
+-serialVersionUID : long
+-nombre : String
+-esDeConjunto : boolean
+-permiteEmpate : boolean
+-jugadoresEnCampo : int
+-minJugadoresReserva : int
+-maxJugadoresReserva : int
+-minJugadoresNomina : int
+-maxJugadoresNomina : int
+-duracionPartidoMin : int
+-diferenciaNivelPermitida : int
+-posiciones : List<String>
+-tipoEstadistica : TipoEstadistica
++Deporte(String, boolean, int, int, int, int, int, int, boolean, int, List<String>, TipoEstadistica)
++isEsDeConjunto() : boolean
++getJugadoresEnCampo() : int
++esTenisMesa() : boolean
+-validar(boolean, String) : void
++getNombre() : String
+-textoRequerido(String) : String
++getDuracionPartidoMin() : int
++esPadel() : boolean
++nivelesCompatibles(int, int) : boolean
++isPermiteEmpate() : boolean
++getTipoEstadistica() : TipoEstadistica
+-enteroPositivo(int) : int
++esPosicionValida(String) : boolean
++cantidadReservaValida(int) : boolean
++nominaValida(int) : boolean
++crearEstadistica(Socio, Partido, Map<String, Integer>) : Estadistica
+}
+class "modelo.deportes.Equipo" as modelo_deportes_Equipo {
+-serialVersionUID : long
+-nombre : String
+-ultimosPartidos : Map<String, LocalDateTime>
+-dadoDeBaja : boolean
+-amarillas : Map<String, Map<Socio, Integer>>
+-suspendidos : Map<String, List<Socio>>
+-categoria : Categoria
+-cupoMaximo : int
+-deporte : Deporte
+-entrenador : Entrenador
+-inscripciones : List<InscripcionEquipo>
++Equipo(String, Categoria, int, Deporte, Entrenador)
++getDeporte() : Deporte
++getCategoria() : Categoria
++getJugadoresActivos() : List<Socio>
++inscribir(Socio, String, int, LocalDate) : InscripcionEquipo
++getEntrenador() : Entrenador
++esIntegrante(Socio) : boolean
++retirarJugador(Socio) : void
++suspendidoPorTarjetas(Socio, String) : boolean
++validarOrdenPartido(String, LocalDateTime) : void
++registrarPartidoDisputado(String, LocalDateTime) : void
++validarFechaEstadisticas(String, LocalDateTime) : void
+-validar(boolean, String) : void
++getInscripciones() : List<InscripcionEquipo>
++getNombre() : String
+-textoRequerido(String) : String
++isActivo() : boolean
++cumplirSuspensiones(String) : void
++registrarTarjetas(Socio, String, int, int, int) : void
+-enteroPositivo(int) : int
++tieneCupo() : boolean
+-prepararDisciplina() : void
++darDeBaja() : void
+}
+class "modelo.deportes.InscripcionAcademia" as modelo_deportes_InscripcionAcademia {
+-serialVersionUID : long
+-alumno : Socio
+-academia : Academia
+-fechaInscripcion : LocalDate
+-activa : boolean
++InscripcionAcademia(Socio, Academia, LocalDate)
++getFechaInscripcion() : LocalDate
++isActiva() : boolean
++retirar() : void
++getAlumno() : Socio
++getAcademia() : Academia
+}
+class "modelo.deportes.InscripcionEquipo" as modelo_deportes_InscripcionEquipo {
+-serialVersionUID : long
+-jugador : Socio
+-equipo : Equipo
+-fechaInscripcion : LocalDate
+-posicion : String
+-numeroCamiseta : int
+-activa : boolean
++InscripcionEquipo(Socio, Equipo, String, int, LocalDate)
++getPosicion() : String
++getEquipo() : Equipo
++getJugador() : Socio
++getFechaInscripcion() : LocalDate
++isActiva() : boolean
++retirar() : void
++getNumeroCamiseta() : int
+}
+class "modelo.inventario.Existencia" as modelo_inventario_Existencia {
+-serialVersionUID : long
+-producto : Producto
+-ubicacion : Ubicacion
+-cantidad : int
+-stockMinimo : int
++Existencia(Producto, Ubicacion)
++aumentar(int) : void
++disminuir(int) : void
++estaBajoMinimo() : boolean
++setStockMinimo(int) : void
++getProducto() : Producto
++getUbicacion() : Ubicacion
++getCantidad() : int
+-validar(boolean, String) : void
+-enteroPositivo(int) : int
+}
+class "modelo.inventario.Inventario" as modelo_inventario_Inventario {
+-serialVersionUID : long
+-existencias : List<Existencia>
+-movimientos : List<MovimientoInventario>
++Inventario()
++obtenerExistencia(Producto, Ubicacion) : Existencia
++descontar(Producto, Ubicacion, int) : void
++estaRegistrado(Producto) : boolean
++consultar(Ubicacion) : List<Existencia>
++getMovimientos() : List<MovimientoInventario>
++getCantidad(Producto, Ubicacion) : int
++reabastecer(Producto, Ubicacion, int, Administrador) : Reabastecimiento
++trasladar(Producto, Ubicacion, Ubicacion, int, Administrador) : Traslado
+-copiaLectura(Collection<T>) : List<T>
+}
+abstract class "modelo.inventario.MovimientoInventario" as modelo_inventario_MovimientoInventario {
+-serialVersionUID : long
+#fechaHora : LocalDateTime
+-cantidad : int
+-producto : Producto
+-destino : Ubicacion
+-realizadoPor : Administrador
+-aplicado : boolean
+#MovimientoInventario(Producto, Ubicacion, int, Administrador)
+#isAplicado() : boolean
+#getDestino() : Ubicacion
+#marcarAplicado() : void
++aplicar(Inventario) : void
+#getProducto() : Producto
+#getCantidad() : int
+-enteroPositivo(int) : int
+}
+class "modelo.inventario.Reabastecimiento" as modelo_inventario_Reabastecimiento {
+-serialVersionUID : long
++Reabastecimiento(Producto, Ubicacion, int, Administrador)
++aplicar(Inventario) : void
+-validar(boolean, String) : void
+}
+class "modelo.inventario.Traslado" as modelo_inventario_Traslado {
+-serialVersionUID : long
+-origen : Ubicacion
++Traslado(Producto, Ubicacion, Ubicacion, int, Administrador)
++aplicar(Inventario) : void
+-validar(boolean, String) : void
+}
+class "modelo.inventario.Ubicacion" as modelo_inventario_Ubicacion {
+-serialVersionUID : long
+-codigo : String
+-nombre : String
+-tipo : TipoUbicacion
++Ubicacion(String, String, TipoUbicacion)
++getTipo() : TipoUbicacion
++getCodigo() : String
++getNombre() : String
+-textoRequerido(String) : String
+}
+class "modelo.personal.SolicitudCambioTurno" as modelo_personal_SolicitudCambioTurno {
+-serialVersionUID : long
+-fechaSolicitud : LocalDate
+-fechaRespuesta : LocalDate
+-motivo : String
+-observacion : String
+-estado : EstadoSolicitud
+-solicitante : Empleado
+-turnoActual : Turno
+-turnoPropuesto : Turno
+-revisadaPor : Administrador
++SolicitudCambioTurno(Empleado, Turno, Turno, String)
++getSolicitante() : Empleado
++getObservacion() : String
++getTurnoPropuesto() : Turno
++getTurnoActual() : Turno
+-validar(boolean, String) : void
++getEstado() : EstadoSolicitud
+-textoRequerido(String) : String
+-responder(Administrador, LocalDate, EstadoSolicitud, String) : void
++aprobar(Administrador, LocalDate) : void
++rechazar(Administrador, String, LocalDate) : void
++getMotivo() : String
++getFechaSolicitud() : LocalDate
++getFechaRespuesta() : LocalDate
++getRevisadaPor() : Administrador
+}
+class "modelo.personal.Turno" as modelo_personal_Turno {
+-serialVersionUID : long
+-id : String
+-fecha : LocalDate
+-horaInicio : LocalTime
+-horaFin : LocalTime
+-empleado : Empleado
++Turno(String, LocalDate, LocalTime, LocalTime, Empleado)
++getHoraInicio() : LocalTime
++getHoraFin() : LocalTime
++getEmpleado() : Empleado
+-validar(boolean, String) : void
++getFecha() : LocalDate
++cubre(LocalDate, LocalTime) : boolean
++seTraslapaCon(Turno) : boolean
++getId() : String
+}
+class "modelo.personas.Administrador" as modelo_personas_Administrador {
+-serialVersionUID : long
+-cargo : String
++Administrador(String, String, LocalDate, String, String, String, String)
++getTipo() : String
+-textoRequerido(String) : String
++getCargo() : String
+}
+abstract class "modelo.personas.Empleado" as modelo_personas_Empleado {
+-serialVersionUID : long
+-codigoEmpleado : String
+-cuenta : CuentaFidelizacion
+-fechaContratacion : LocalDate
+#Empleado(String, String, LocalDate, String, String, String)
++getTipo() : String
++getCodigoDescuento() : String
++getCuenta() : CuentaFidelizacion
+-textoRequerido(String) : String
++getCodigoEmpleado() : String
++getFechaContratacion() : LocalDate
+}
+class "modelo.personas.Entrenador" as modelo_personas_Entrenador {
+-serialVersionUID : long
+-licencia : String
+-especialidades : List<Deporte>
++Entrenador(String, String, LocalDate, String, String, String, String)
++getTipo() : String
++puedeEntrenar(Deporte) : boolean
+-textoRequerido(String) : String
+-copiaLectura(Collection<T>) : List<T>
++getLicencia() : String
++agregarEspecialidad(Deporte) : void
++getEspecialidades() : List<Deporte>
+}
+class "modelo.personas.Fisioterapeuta" as modelo_personas_Fisioterapeuta {
+-serialVersionUID : long
+-tarjetaProfesional : String
++Fisioterapeuta(String, String, LocalDate, String, String, String, String)
++getTipo() : String
+-textoRequerido(String) : String
++getTarjetaProfesional() : String
+}
+class "modelo.personas.NivelDeportivo" as modelo_personas_NivelDeportivo {
+-serialVersionUID : long
+-socio : Socio
+-deporte : Deporte
+-nivel : int
+-fechaActualizacion : LocalDate
++NivelDeportivo(Socio, Deporte, int)
++getNivel() : int
+-validar(boolean, String) : void
++diferenciaCon(NivelDeportivo) : int
++getFechaActualizacion() : LocalDate
+}
+class "modelo.personas.ParticipanteExterno" as modelo_personas_ParticipanteExterno {
+-serialVersionUID : long
+-universitario : boolean
+-niveles : Map<Deporte, Integer>
+-cuenta : CuentaFidelizacion
++ParticipanteExterno(String, String, LocalDate, String, String, boolean)
++getTipo() : String
++getNivel(Deporte) : int
++asignarNivel(Deporte, int) : void
++getCuenta() : CuentaFidelizacion
+}
+abstract class "modelo.personas.Persona" as modelo_personas_Persona {
+-serialVersionUID : long
+-documento : String
+-nombre : String
+-telefono : String
+-correo : String
+-login : String
+-contrasena : String
+-fechaNacimiento : LocalDate
+#Persona(String, String, LocalDate, String, String)
++getTipo() : String
++getDocumento() : String
+-validar(boolean, String) : void
++getNombre() : String
+-textoRequerido(String) : String
++getEdad(LocalDate) : int
++verificarContrasena(String) : boolean
++getLogin() : String
++getFechaNacimiento() : LocalDate
++getTelefono() : String
++getCorreo() : String
++actualizarContacto(String, String) : void
+}
+class "modelo.personas.Sancion" as modelo_personas_Sancion {
+-serialVersionUID : long
+-socio : Socio
+-motivo : String
+-tipo : TipoSancion
+-fechaInicio : LocalDate
+-fechaFin : LocalDate
+-deporte : Deporte
++Sancion(Socio, String, TipoSancion, LocalDate, LocalDate, Deporte)
++getSocio() : Socio
+-validar(boolean, String) : void
+-textoRequerido(String) : String
++getMotivo() : String
++estaVigente(LocalDate) : boolean
++aplicaA(Deporte) : boolean
+}
+class "modelo.personas.Socio" as modelo_personas_Socio {
+-serialVersionUID : long
+-numeroSocio : String
+-fechaAfiliacion : LocalDate
+-activo : boolean
+-bebidaCaliente : boolean
+-instalacionActual : Instalacion
+-niveles : Map<Deporte, NivelDeportivo>
+-sanciones : List<Sancion>
+-cuenta : CuentaFidelizacion
++Socio(String, String, LocalDate, String, String, String)
++getTipo() : String
++getNivel(Deporte) : int
++asignarNivel(Deporte, int) : void
++terminarBebida() : void
++getCuenta() : CuentaFidelizacion
+-validar(boolean, String) : void
+-textoRequerido(String) : String
++isActivo() : boolean
++estaSuspendido(Deporte, LocalDate) : boolean
+-copiaLectura(Collection<T>) : List<T>
++darDeBaja() : void
++agregarSancion(Sancion) : void
++getNumeroSocio() : String
++getFechaAfiliacion() : LocalDate
++getSanciones() : List<Sancion>
++tieneBebidaCaliente() : boolean
++getInstalacionActual() : Instalacion
++recibirBebidaCaliente() : void
++entrarInstalacion(Instalacion) : void
++salirInstalacion() : void
+}
+enum "modelo.tipos.Categoria" as modelo_tipos_Categoria {
++SUB_13 : Categoria
++SUB_15 : Categoria
++SUB_17 : Categoria
++MAYORES : Categoria
+-edadMinima : int
+-edadMaxima : int
+-Categoria(int, int)
++paraEdad(int) : Categoria
++getEdadMinima() : int
++getEdadMaxima() : int
++values() : Categoria[]
++valueOf(String) : Categoria
+}
+enum "modelo.tipos.ConceptoMensualidad" as modelo_tipos_ConceptoMensualidad {
++AFILIACION : ConceptoMensualidad
++ACADEMIA : ConceptoMensualidad
+-ConceptoMensualidad()
++values() : ConceptoMensualidad[]
++valueOf(String) : ConceptoMensualidad
+}
+enum "modelo.tipos.EstadoAsistencia" as modelo_tipos_EstadoAsistencia {
++ASISTIO : EstadoAsistencia
++FALTO : EstadoAsistencia
++LLEGO_TARDE : EstadoAsistencia
+-EstadoAsistencia()
++values() : EstadoAsistencia[]
++valueOf(String) : EstadoAsistencia
+}
+enum "modelo.tipos.EstadoCompetencia" as modelo_tipos_EstadoCompetencia {
++INSCRIPCIONES_ABIERTAS : EstadoCompetencia
++EN_CURSO : EstadoCompetencia
++FINALIZADA : EstadoCompetencia
+-EstadoCompetencia()
++values() : EstadoCompetencia[]
++valueOf(String) : EstadoCompetencia
+}
+enum "modelo.tipos.EstadoPartido" as modelo_tipos_EstadoPartido {
++PROGRAMADO : EstadoPartido
++FINALIZADO : EstadoPartido
++CANCELADO : EstadoPartido
+-EstadoPartido()
++values() : EstadoPartido[]
++valueOf(String) : EstadoPartido
+}
+enum "modelo.tipos.EstadoReserva" as modelo_tipos_EstadoReserva {
++CONFIRMADA : EstadoReserva
++CANCELADA : EstadoReserva
++FINALIZADA : EstadoReserva
+-EstadoReserva()
++values() : EstadoReserva[]
++valueOf(String) : EstadoReserva
+}
+enum "modelo.tipos.EstadoSolicitud" as modelo_tipos_EstadoSolicitud {
++PENDIENTE : EstadoSolicitud
++APROBADA : EstadoSolicitud
++RECHAZADA : EstadoSolicitud
+-EstadoSolicitud()
++values() : EstadoSolicitud[]
++valueOf(String) : EstadoSolicitud
+}
+enum "modelo.tipos.FormatoCompetencia" as modelo_tipos_FormatoCompetencia {
++LIGA : FormatoCompetencia
++ELIMINACION_DIRECTA : FormatoCompetencia
++GRUPOS_Y_ELIMINACION : FormatoCompetencia
+-FormatoCompetencia()
++values() : FormatoCompetencia[]
++valueOf(String) : FormatoCompetencia
+}
+enum "modelo.tipos.ModalidadReserva" as modelo_tipos_ModalidadReserva {
++INDIVIDUAL : ModalidadReserva
++DOBLES : ModalidadReserva
++GRUPAL : ModalidadReserva
+-ModalidadReserva()
++values() : ModalidadReserva[]
++valueOf(String) : ModalidadReserva
+}
+enum "modelo.tipos.Resultado" as modelo_tipos_Resultado {
++VICTORIA : Resultado
++EMPATE : Resultado
++DERROTA : Resultado
+-Resultado()
++values() : Resultado[]
++valueOf(String) : Resultado
+}
+enum "modelo.tipos.Rubro" as modelo_tipos_Rubro {
++ARTICULOS_DEPORTIVOS : Rubro
++CAFETERIA : Rubro
++MENSUALIDADES : Rubro
+-Rubro()
++values() : Rubro[]
++valueOf(String) : Rubro
+}
+enum "modelo.tipos.TipoEstadistica" as modelo_tipos_TipoEstadistica {
++FUTBOL : TipoEstadistica
++BALONCESTO : TipoEstadistica
++VOLEIBOL : TipoEstadistica
++INDIVIDUAL : TipoEstadistica
+-TipoEstadistica()
++values() : TipoEstadistica[]
++valueOf(String) : TipoEstadistica
+}
+enum "modelo.tipos.TipoSancion" as modelo_tipos_TipoSancion {
++AMONESTACION : TipoSancion
++SUSPENSION_DEPORTIVA : TipoSancion
++SUSPENSION_TOTAL : TipoSancion
+-TipoSancion()
++values() : TipoSancion[]
++valueOf(String) : TipoSancion
+}
+enum "modelo.tipos.TipoUbicacion" as modelo_tipos_TipoUbicacion {
++BODEGA : TipoUbicacion
++TIENDA : TipoUbicacion
++CAFETERIA : TipoUbicacion
+-TipoUbicacion()
++values() : TipoUbicacion[]
++valueOf(String) : TipoUbicacion
+}
+class "modelo.torneos.EncuentroTorneo" as modelo_torneos_EncuentroTorneo {
+-serialVersionUID : long
+-codigo : String
+-codigoInscripcionA : String
+-codigoInscripcionB : String
+-fechaHora : LocalDateTime
+-estado : EstadoEncuentro
+-resultado : String
+-codigoInscripcionGanadora : String
+-empate : boolean
++EncuentroTorneo(String, String, String, LocalDateTime)
++registrarVictoria(String, String) : void
++registrarEmpate(String) : void
++getResultado() : String
++getCodigo() : String
++getFechaHora() : LocalDateTime
++getEstado() : EstadoEncuentro
++getCodigoInscripcionA() : String
++getCodigoInscripcionB() : String
++isEmpate() : boolean
++getCodigoInscripcionGanadora() : String
+-validarTexto(String, String) : String
+-validarPendiente() : void
+}
+enum "modelo.torneos.EstadoEncuentro" as modelo_torneos_EstadoEncuentro {
++PROGRAMADO : EstadoEncuentro
++FINALIZADO : EstadoEncuentro
+-EstadoEncuentro()
++values() : EstadoEncuentro[]
++valueOf(String) : EstadoEncuentro
+}
+enum "modelo.torneos.EstadoTorneo" as modelo_torneos_EstadoTorneo {
++INSCRIPCIONES_ABIERTAS : EstadoTorneo
++EN_CURSO : EstadoTorneo
++FINALIZADO : EstadoTorneo
+-EstadoTorneo()
++values() : EstadoTorneo[]
++valueOf(String) : EstadoTorneo
+}
+class "modelo.torneos.HistorialTorneo" as modelo_torneos_HistorialTorneo {
+-serialVersionUID : long
+-torneo : Torneo
+-inscripciones : List<InscripcionTorneo>
+-encuentros : List<EncuentroTorneo>
+-retiradas : List<InscripcionTorneo>
++HistorialTorneo(Torneo)
++agregarEncuentro(EncuentroTorneo) : void
++buscarEncuentro(String) : EncuentroTorneo
++registrarVictoria(String, String, String) : void
++registrarEmpate(String, String) : void
++buscarInscripcion(String) : InscripcionTorneo
++retirarInscripcion(String, Persona) : void
++getInscripciones() : List<InscripcionTorneo>
++getInscripcionesRetiradas() : List<InscripcionTorneo>
++getEncuentros() : List<EncuentroTorneo>
++tieneEncuentrosPendientes() : boolean
+-validarTorneoEnCurso() : void
++registrarInscripcionConfirmada(InscripcionTorneo) : void
+}
+class "modelo.torneos.InscripcionTorneo" as modelo_torneos_InscripcionTorneo {
+-serialVersionUID : long
+-preferencial : boolean
+-valorPagado : double
+-codigo : String
+-codigoTorneo : String
+-nombreParticipacion : String
+-modalidad : ModalidadTorneo
+-participantes : List<Persona>
+-equipo : Equipo
+-fechaInscripcion : LocalDateTime
++InscripcionTorneo(String, String, String, ModalidadTorneo, List<Persona>, Equipo, LocalDateTime)
++getModalidad() : ModalidadTorneo
++getNombreParticipacion() : String
++getParticipantes() : List<Persona>
++getValorPagado() : double
++getEquipo() : Equipo
++getCodigo() : String
++getCodigoTorneo() : String
++isPreferencial() : boolean
++registrarPago(double, boolean) : void
++getFechaInscripcion() : LocalDateTime
+}
+enum "modelo.torneos.ModalidadTorneo" as modelo_torneos_ModalidadTorneo {
++INDIVIDUAL : ModalidadTorneo
++DOBLES : ModalidadTorneo
++EQUIPOS : ModalidadTorneo
+-ModalidadTorneo()
++values() : ModalidadTorneo[]
++valueOf(String) : ModalidadTorneo
+}
+class "modelo.torneos.TablaPosicionesTorneo" as modelo_torneos_TablaPosicionesTorneo {
++TablaPosicionesTorneo()
++calcular(Torneo) : List<TablaPosicionesTorneo.Fila>
+}
+class "modelo.torneos.TablaPosicionesTorneo.Fila" as modelo_torneos_TablaPosicionesTorneo_Fila {
+-codigo : String
+-nombre : String
+-posicion : int
+-jugados : int
+-ganados : int
+-empatados : int
+-perdidos : int
+-puntos : int
+-Fila(String, String)
++getPosicion() : int
++getJugados() : int
++getGanados() : int
++getEmpatados() : int
++getPerdidos() : int
++getPuntos() : int
++getCodigo() : String
++getNombre() : String
+}
+enum "modelo.torneos.TipoTorneo" as modelo_torneos_TipoTorneo {
++RECREATIVO : TipoTorneo
++COMPETITIVO : TipoTorneo
+-TipoTorneo()
++values() : TipoTorneo[]
++valueOf(String) : TipoTorneo
+}
+class "modelo.torneos.Torneo" as modelo_torneos_Torneo {
+-serialVersionUID : long
+-codigo : String
+-nombre : String
+-deporte : Deporte
+-categoria : Categoria
+-nivel : String
+-tipo : TipoTorneo
+-modalidad : ModalidadTorneo
+-estado : EstadoTorneo
+-fechaInicio : LocalDate
+-fechaFin : LocalDate
+-cuposTotales : int
+-tarifaInscripcion : double
+-historial : HistorialTorneo
+-cuposPreferencialesLiberados : boolean
++Torneo(String, String, Deporte, Categoria, String, TipoTorneo, ModalidadTorneo, LocalDate, LocalDate, int, double)
++getTipo() : TipoTorneo
++getDeporte() : Deporte
++getModalidad() : ModalidadTorneo
++getCategoria() : Categoria
++getNivel() : String
++getFechaInicio() : LocalDate
++getFechaFin() : LocalDate
++getTarifaInscripcion() : double
++getCuposTotales() : int
++getCuposReservadosParaPreferenciales() : int
++getCuposHabilitadosParaRegulares() : int
++liberarCuposPreferenciales() : void
++finalizar() : void
++getHistorial() : HistorialTorneo
++getCodigo() : String
++getEstado() : EstadoTorneo
++getNombre() : String
++iniciar() : void
++getCuposPreferencialesIniciales() : int
++isCuposPreferencialesLiberados() : boolean
+}
+class "persistencia.DatosIniciales" as persistencia_DatosIniciales {
+-DatosIniciales()
++crear() : ClubDeportivo
++main(String[]) : void
+}
+interface "persistencia.IPersistenciaClub" as persistencia_IPersistenciaClub {
++salvar(ClubDeportivo, String) : void
++cargar(String) : ClubDeportivo
+}
+class "persistencia.PersistenciaJson" as persistencia_PersistenciaJson {
++PersistenciaJson()
++salvar(ClubDeportivo, String) : void
++cargar(String) : ClubDeportivo
+}
+class "reportes.IndicadoresDeportivos" as reportes_IndicadoresDeportivos {
+-club : ClubDeportivo
++IndicadoresDeportivos(ClubDeportivo)
+-validar(Equipo, LocalDate, LocalDate) : void
+-sumar(Map<IndicadoresDeportivos.Resultado, Integer>, int) : void
++resultados(Equipo, LocalDate, LocalDate, IndicadoresDeportivos.Tipo) : Map<IndicadoresDeportivos.Resultado, Integer>
++asistencia(Equipo, LocalDate, LocalDate) : Map<LocalDate, Integer>
+}
+enum "reportes.IndicadoresDeportivos.Resultado" as reportes_IndicadoresDeportivos_Resultado {
++VICTORIAS : IndicadoresDeportivos.Resultado
++DERROTAS : IndicadoresDeportivos.Resultado
++EMPATES : IndicadoresDeportivos.Resultado
+-Resultado()
++values() : IndicadoresDeportivos.Resultado[]
++valueOf(String) : IndicadoresDeportivos.Resultado
+}
+enum "reportes.IndicadoresDeportivos.Tipo" as reportes_IndicadoresDeportivos_Tipo {
++TODOS : IndicadoresDeportivos.Tipo
++INTERNOS : IndicadoresDeportivos.Tipo
++OFICIALES : IndicadoresDeportivos.Tipo
++TORNEOS : IndicadoresDeportivos.Tipo
+-Tipo()
++values() : IndicadoresDeportivos.Tipo[]
++valueOf(String) : IndicadoresDeportivos.Tipo
+}
+consola_ConsolaAdministrador --> modelo_personas_Administrador
+consola_ConsolaAdministrador --|> consola_ConsolaBase
+consola_ConsolaAdministrador ..> logica_ClubDeportivo
+consola_ConsolaAdministrador ..> modelo_torneos_Torneo
+consola_ConsolaBase --> logica_ClubDeportivo
+consola_ConsolaEncuentros --|> consola_ConsolaBase
+consola_ConsolaEncuentros ..> logica_ClubDeportivo
+consola_ConsolaEncuentros ..> modelo_torneos_EncuentroTorneo
+consola_ConsolaEncuentros ..> modelo_torneos_HistorialTorneo
+consola_ConsolaEntrenador --> modelo_personas_Entrenador
+consola_ConsolaEntrenador --|> consola_ConsolaBase
+consola_ConsolaEntrenador ..> logica_ClubDeportivo
+consola_ConsolaFisioterapeuta --> modelo_personas_Fisioterapeuta
+consola_ConsolaFisioterapeuta --|> consola_ConsolaBase
+consola_ConsolaFisioterapeuta ..> logica_ClubDeportivo
+consola_ConsolaOperaciones --> modelo_personas_Persona
+consola_ConsolaOperaciones --|> consola_ConsolaBase
+consola_ConsolaOperaciones ..> logica_ClubDeportivo
+consola_ConsolaOperaciones ..> modelo_actividades_Partido
+consola_ConsolaOperaciones ..> modelo_comercio_Producto
+consola_ConsolaOperaciones ..> modelo_deportes_Deporte
+consola_ConsolaOperaciones ..> modelo_deportes_Equipo
+consola_ConsolaOperaciones ..> modelo_personas_Entrenador
+consola_ConsolaOperaciones ..> modelo_personas_Socio
+consola_ConsolaParticipacion --> modelo_personas_Persona
+consola_ConsolaParticipacion --|> consola_ConsolaBase
+consola_ConsolaParticipacion ..> logica_ClubDeportivo
+consola_ConsolaParticipacion ..> modelo_torneos_Torneo
+consola_ConsolaPrincipal --> logica_ClubDeportivo
+consola_ConsolaPrincipal ..> modelo_personas_Persona
+consola_ConsolaSocio --> modelo_personas_Socio
+consola_ConsolaSocio --|> consola_ConsolaBase
+consola_ConsolaSocio ..> logica_ClubDeportivo
+consola_VistaHistorialTorneo ..> modelo_torneos_Torneo
+excepciones_InscripcionException --|> excepciones_ClubException
+excepciones_InventarioException --|> excepciones_ClubException
+excepciones_ParticipacionException --|> excepciones_ClubException
+excepciones_ReservaException --|> excepciones_ClubException
+excepciones_TurnoException --|> excepciones_ClubException
+excepciones_VentaException --|> excepciones_ClubException
+interfaz_AplicacionDeportiva ..> logica_ClubDeportivo
+interfaz_AplicacionDeportiva ..> modelo_personas_Persona
+interfaz_Formulario --> logica_ClubDeportivo
+interfaz_Formulario --> modelo_personas_Persona
+interfaz_Formulario ..> interfaz_Formulario_Accion
+interfaz_PanelIndicadores --> interfaz_PanelIndicadores_Lienzo
+interfaz_PanelIndicadores --> logica_ClubDeportivo
+interfaz_PanelIndicadores --> modelo_deportes_Equipo
+interfaz_PanelIndicadores --> reportes_IndicadoresDeportivos
+interfaz_PanelIndicadores --> reportes_IndicadoresDeportivos_Tipo
+interfaz_PanelIndicadores_Lienzo --> reportes_IndicadoresDeportivos_Resultado
+interfaz_PanelOperaciones --|> interfaz_Formulario
+interfaz_PanelOperaciones ..> logica_ClubDeportivo
+interfaz_PanelOperaciones ..> modelo_actividades_Partido
+interfaz_PanelOperaciones ..> modelo_deportes_Deporte
+interfaz_PanelOperaciones ..> modelo_deportes_Equipo
+interfaz_PanelOperaciones ..> modelo_personas_Entrenador
+interfaz_PanelOperaciones ..> modelo_personas_Persona
+interfaz_PanelOperaciones ..> modelo_personas_Socio
+interfaz_PanelTorneos --|> interfaz_Formulario
+interfaz_PanelTorneos ..> logica_ClubDeportivo
+interfaz_PanelTorneos ..> modelo_personas_Persona
+interfaz_PanelTorneos ..> modelo_torneos_EncuentroTorneo
+interfaz_PanelTorneos ..> modelo_torneos_HistorialTorneo
+interfaz_PanelTorneos ..> modelo_torneos_Torneo
+logica_ClubDeportivo --> logica_GestorComercio
+logica_ClubDeportivo --> logica_GestorCompetencias
+logica_ClubDeportivo --> logica_GestorDeportivo
+logica_ClubDeportivo --> logica_GestorInstalaciones
+logica_ClubDeportivo --> logica_GestorPersonal
+logica_ClubDeportivo --> logica_GestorReportes
+logica_ClubDeportivo --> logica_GestorTorneos
+logica_ClubDeportivo --> logica_GestorUsuarios
+logica_ClubDeportivo ..> modelo_personas_Persona
+logica_GestorComercio --> logica_GestorUsuarios
+logica_GestorComercio --> modelo_comercio_Alergeno
+logica_GestorComercio --> modelo_comercio_Cafeteria
+logica_GestorComercio --> modelo_comercio_Mensualidad
+logica_GestorComercio --> modelo_comercio_Producto
+logica_GestorComercio --> modelo_comercio_SugerenciaProducto
+logica_GestorComercio --> modelo_comercio_Tienda
+logica_GestorComercio --> modelo_comercio_Venta
+logica_GestorComercio --> modelo_inventario_Inventario
+logica_GestorComercio ..> modelo_comercio_Ingrediente
+logica_GestorComercio ..> modelo_comercio_PuntoVenta
+logica_GestorComercio ..> modelo_comercio_Snack
+logica_GestorComercio ..> modelo_personas_Administrador
+logica_GestorComercio ..> modelo_personas_Empleado
+logica_GestorComercio ..> modelo_personas_Persona
+logica_GestorComercio ..> modelo_personas_Socio
+logica_GestorComercio ..> modelo_tipos_ConceptoMensualidad
+logica_GestorCompetencias --> logica_GestorInstalaciones
+logica_GestorCompetencias --> modelo_competencias_Competencia
+logica_GestorCompetencias ..> modelo_actividades_PartidoOficial
+logica_GestorCompetencias ..> modelo_competencias_InscripcionCompetencia
+logica_GestorCompetencias ..> modelo_deportes_Equipo
+logica_GestorCompetencias ..> modelo_personas_Socio
+logica_GestorDeportivo --> logica_GestorCompetencias
+logica_GestorDeportivo --> logica_GestorInstalaciones
+logica_GestorDeportivo --> modelo_actividades_PartidoInterno
+logica_GestorDeportivo --> modelo_actividades_PartidoPractica
+logica_GestorDeportivo --> modelo_actividades_SesionEntrenamiento
+logica_GestorDeportivo --> modelo_competencias_Ranking
+logica_GestorDeportivo --> modelo_deportes_Academia
+logica_GestorDeportivo --> modelo_deportes_Deporte
+logica_GestorDeportivo --> modelo_deportes_Equipo
+logica_GestorDeportivo ..> modelo_actividades_Estadistica
+logica_GestorDeportivo ..> modelo_actividades_Instalacion
+logica_GestorDeportivo ..> modelo_actividades_Partido
+logica_GestorDeportivo ..> modelo_competencias_EntradaRanking
+logica_GestorDeportivo ..> modelo_deportes_InscripcionAcademia
+logica_GestorDeportivo ..> modelo_deportes_InscripcionEquipo
+logica_GestorDeportivo ..> modelo_personas_Entrenador
+logica_GestorDeportivo ..> modelo_personas_Persona
+logica_GestorDeportivo ..> modelo_personas_Socio
+logica_GestorDeportivo ..> modelo_tipos_EstadoAsistencia
+logica_GestorInstalaciones --> modelo_actividades_Instalacion
+logica_GestorInstalaciones --> modelo_actividades_Reserva
+logica_GestorInstalaciones ..> modelo_deportes_Deporte
+logica_GestorInstalaciones ..> modelo_personas_Socio
+logica_GestorInstalaciones ..> modelo_tipos_ModalidadReserva
+logica_GestorPersonal --> modelo_personal_SolicitudCambioTurno
+logica_GestorPersonal --> modelo_personal_Turno
+logica_GestorPersonal ..> modelo_personas_Administrador
+logica_GestorPersonal ..> modelo_personas_Empleado
+logica_GestorReportes --> logica_GestorComercio
+logica_GestorReportes --> logica_GestorCompetencias
+logica_GestorReportes --> logica_GestorDeportivo
+logica_GestorReportes ..> logica_ReporteVentas
+logica_GestorReportes ..> modelo_actividades_Partido
+logica_GestorReportes ..> modelo_actividades_RegistroAsistencia
+logica_GestorReportes ..> modelo_personas_Socio
+logica_GestorTorneos --> logica_ClubDeportivo
+logica_GestorTorneos --> modelo_comercio_BonoTorneo
+logica_GestorTorneos --> modelo_torneos_Torneo
+logica_GestorTorneos ..> modelo_deportes_Equipo
+logica_GestorTorneos ..> modelo_personas_Persona
+logica_GestorTorneos ..> modelo_torneos_InscripcionTorneo
+logica_GestorUsuarios --> modelo_personas_Persona
+logica_GestorUsuarios ..> modelo_deportes_Deporte
+logica_GestorUsuarios ..> modelo_personas_Empleado
+logica_GestorUsuarios ..> modelo_personas_Entrenador
+logica_GestorUsuarios ..> modelo_personas_Fisioterapeuta
+logica_GestorUsuarios ..> modelo_personas_ParticipanteExterno
+logica_GestorUsuarios ..> modelo_personas_Sancion
+logica_GestorUsuarios ..> modelo_personas_Socio
+logica_GestorUsuarios ..> modelo_tipos_TipoSancion
+logica_ReporteVentas --> modelo_tipos_Rubro
+modelo_actividades_Estadistica --> modelo_actividades_Partido
+modelo_actividades_Estadistica --> modelo_personas_Socio
+modelo_actividades_EstadisticaBaloncesto --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaBaloncesto ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaBaloncesto ..> modelo_personas_Socio
+modelo_actividades_EstadisticaFutbol --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaFutbol ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaFutbol ..> modelo_personas_Socio
+modelo_actividades_EstadisticaIndividual --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaIndividual ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaIndividual ..> modelo_personas_Socio
+modelo_actividades_EstadisticaVoleibol --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaVoleibol ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaVoleibol ..> modelo_personas_Socio
+modelo_actividades_Evento --> modelo_actividades_Instalacion
+modelo_actividades_Instalacion --> modelo_actividades_Evento
+modelo_actividades_Instalacion --> modelo_deportes_Deporte
+modelo_actividades_Partido --> modelo_actividades_Estadistica
+modelo_actividades_Partido --> modelo_personas_Socio
+modelo_actividades_Partido --> modelo_tipos_EstadoPartido
+modelo_actividades_Partido --|> modelo_actividades_Evento
+modelo_actividades_Partido ..> modelo_actividades_Instalacion
+modelo_actividades_Partido ..> modelo_deportes_Deporte
+modelo_actividades_Partido ..> modelo_tipos_Resultado
+modelo_actividades_PartidoInterno --> modelo_deportes_Equipo
+modelo_actividades_PartidoInterno --> modelo_personas_Socio
+modelo_actividades_PartidoInterno --|> modelo_actividades_Partido
+modelo_actividades_PartidoInterno ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoInterno ..> modelo_deportes_Deporte
+modelo_actividades_PartidoOficial --> modelo_competencias_Competencia
+modelo_actividades_PartidoOficial --> modelo_competencias_InscripcionCompetencia
+modelo_actividades_PartidoOficial --|> modelo_actividades_Partido
+modelo_actividades_PartidoOficial ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoOficial ..> modelo_deportes_Deporte
+modelo_actividades_PartidoOficial ..> modelo_personas_Socio
+modelo_actividades_PartidoPractica --> modelo_deportes_Deporte
+modelo_actividades_PartidoPractica --> modelo_personas_Persona
+modelo_actividades_PartidoPractica --> modelo_personas_Socio
+modelo_actividades_PartidoPractica --|> modelo_actividades_Partido
+modelo_actividades_PartidoPractica ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoPractica ..> modelo_competencias_Ranking
+modelo_actividades_RegistroAsistencia --> modelo_personas_Socio
+modelo_actividades_RegistroAsistencia --> modelo_tipos_EstadoAsistencia
+modelo_actividades_Reserva --> modelo_personas_Socio
+modelo_actividades_Reserva --> modelo_tipos_EstadoReserva
+modelo_actividades_Reserva --> modelo_tipos_ModalidadReserva
+modelo_actividades_Reserva --|> modelo_actividades_Evento
+modelo_actividades_Reserva ..> modelo_actividades_Instalacion
+modelo_actividades_SesionEntrenamiento --> modelo_actividades_RegistroAsistencia
+modelo_actividades_SesionEntrenamiento --> modelo_deportes_Equipo
+modelo_actividades_SesionEntrenamiento --> modelo_personas_Entrenador
+modelo_actividades_SesionEntrenamiento --> modelo_personas_Socio
+modelo_actividades_SesionEntrenamiento --|> modelo_actividades_Evento
+modelo_actividades_SesionEntrenamiento ..> modelo_actividades_Instalacion
+modelo_actividades_SesionEntrenamiento ..> modelo_tipos_EstadoAsistencia
+modelo_comercio_ArticuloDeportivo --|> modelo_comercio_Producto
+modelo_comercio_ArticuloDeportivo ..> modelo_tipos_Rubro
+modelo_comercio_Bebida --|> modelo_comercio_Producto
+modelo_comercio_Bebida ..> modelo_tipos_Rubro
+modelo_comercio_BonoTorneo --> modelo_personas_Persona
+modelo_comercio_BonoTorneo ..> modelo_comercio_Venta
+modelo_comercio_Cafeteria --|> modelo_comercio_PuntoVenta
+modelo_comercio_Cafeteria ..> modelo_comercio_Producto
+modelo_comercio_Cafeteria ..> modelo_inventario_Ubicacion
+modelo_comercio_Cafeteria ..> modelo_personas_Persona
+modelo_comercio_Ingrediente --> modelo_comercio_Alergeno
+modelo_comercio_ItemVenta --> modelo_comercio_Producto
+modelo_comercio_Mensualidad --> modelo_deportes_Academia
+modelo_comercio_Mensualidad --> modelo_personas_Socio
+modelo_comercio_Mensualidad --> modelo_tipos_ConceptoMensualidad
+modelo_comercio_Mensualidad ..> modelo_tipos_Rubro
+modelo_comercio_Producto ..> modelo_tipos_Rubro
+modelo_comercio_PuntoVenta --> modelo_comercio_Venta
+modelo_comercio_PuntoVenta --> modelo_inventario_Ubicacion
+modelo_comercio_PuntoVenta ..> modelo_comercio_Producto
+modelo_comercio_PuntoVenta ..> modelo_personas_Persona
+modelo_comercio_Snack --> modelo_comercio_Ingrediente
+modelo_comercio_Snack --|> modelo_comercio_Producto
+modelo_comercio_Snack ..> modelo_comercio_Alergeno
+modelo_comercio_Snack ..> modelo_tipos_Rubro
+modelo_comercio_SugerenciaProducto --> modelo_comercio_Producto
+modelo_comercio_SugerenciaProducto --> modelo_personas_Administrador
+modelo_comercio_SugerenciaProducto --> modelo_personas_Empleado
+modelo_comercio_SugerenciaProducto --> modelo_tipos_EstadoSolicitud
+modelo_comercio_Tienda --|> modelo_comercio_PuntoVenta
+modelo_comercio_Tienda ..> modelo_comercio_Producto
+modelo_comercio_Tienda ..> modelo_inventario_Ubicacion
+modelo_comercio_Tienda ..> modelo_personas_Persona
+modelo_comercio_Venta --> modelo_comercio_BonoTorneo
+modelo_comercio_Venta --> modelo_comercio_ItemVenta
+modelo_comercio_Venta --> modelo_comercio_PuntoVenta
+modelo_comercio_Venta --> modelo_personas_Persona
+modelo_comercio_Venta ..> modelo_comercio_Producto
+modelo_comercio_Venta ..> modelo_personas_Empleado
+modelo_competencias_Competencia --> modelo_actividades_PartidoOficial
+modelo_competencias_Competencia --> modelo_competencias_InscripcionCompetencia
+modelo_competencias_Competencia --> modelo_competencias_PosicionCompetencia
+modelo_competencias_Competencia --> modelo_competencias_Ranking
+modelo_competencias_Competencia --> modelo_deportes_Deporte
+modelo_competencias_Competencia --> modelo_tipos_Categoria
+modelo_competencias_Competencia --> modelo_tipos_EstadoCompetencia
+modelo_competencias_Competencia --> modelo_tipos_FormatoCompetencia
+modelo_competencias_Competencia ..> modelo_tipos_Resultado
+modelo_competencias_EntradaRanking --> modelo_personas_Socio
+modelo_competencias_EntradaRanking ..> modelo_actividades_Estadistica
+modelo_competencias_InscripcionCompetencia --> modelo_competencias_Competencia
+modelo_competencias_InscripcionCompetencia --> modelo_deportes_Equipo
+modelo_competencias_InscripcionCompetencia --> modelo_personas_Socio
+modelo_competencias_Ranking --> modelo_actividades_Estadistica
+modelo_competencias_Ranking --> modelo_competencias_EntradaRanking
+modelo_competencias_Ranking --> modelo_deportes_Deporte
+modelo_competencias_Ranking --> modelo_personas_Socio
+modelo_deportes_Academia --> modelo_deportes_Deporte
+modelo_deportes_Academia --> modelo_deportes_InscripcionAcademia
+modelo_deportes_Academia --> modelo_personas_Entrenador
+modelo_deportes_Academia ..> modelo_personas_Socio
+modelo_deportes_Deporte --> modelo_tipos_TipoEstadistica
+modelo_deportes_Deporte ..> modelo_actividades_Estadistica
+modelo_deportes_Deporte ..> modelo_actividades_Partido
+modelo_deportes_Deporte ..> modelo_personas_Socio
+modelo_deportes_Equipo --> modelo_deportes_Deporte
+modelo_deportes_Equipo --> modelo_deportes_InscripcionEquipo
+modelo_deportes_Equipo --> modelo_personas_Entrenador
+modelo_deportes_Equipo --> modelo_personas_Socio
+modelo_deportes_Equipo --> modelo_tipos_Categoria
+modelo_deportes_InscripcionAcademia --> modelo_deportes_Academia
+modelo_deportes_InscripcionAcademia --> modelo_personas_Socio
+modelo_deportes_InscripcionEquipo --> modelo_deportes_Equipo
+modelo_deportes_InscripcionEquipo --> modelo_personas_Socio
+modelo_inventario_Existencia --> modelo_comercio_Producto
+modelo_inventario_Existencia --> modelo_inventario_Ubicacion
+modelo_inventario_Inventario --> modelo_inventario_Existencia
+modelo_inventario_Inventario --> modelo_inventario_MovimientoInventario
+modelo_inventario_Inventario ..> modelo_comercio_Producto
+modelo_inventario_Inventario ..> modelo_inventario_Reabastecimiento
+modelo_inventario_Inventario ..> modelo_inventario_Traslado
+modelo_inventario_Inventario ..> modelo_inventario_Ubicacion
+modelo_inventario_Inventario ..> modelo_personas_Administrador
+modelo_inventario_MovimientoInventario --> modelo_comercio_Producto
+modelo_inventario_MovimientoInventario --> modelo_inventario_Ubicacion
+modelo_inventario_MovimientoInventario --> modelo_personas_Administrador
+modelo_inventario_MovimientoInventario ..> modelo_inventario_Inventario
+modelo_inventario_Reabastecimiento --|> modelo_inventario_MovimientoInventario
+modelo_inventario_Reabastecimiento ..> modelo_comercio_Producto
+modelo_inventario_Reabastecimiento ..> modelo_inventario_Inventario
+modelo_inventario_Reabastecimiento ..> modelo_inventario_Ubicacion
+modelo_inventario_Reabastecimiento ..> modelo_personas_Administrador
+modelo_inventario_Traslado --> modelo_inventario_Ubicacion
+modelo_inventario_Traslado --|> modelo_inventario_MovimientoInventario
+modelo_inventario_Traslado ..> modelo_comercio_Producto
+modelo_inventario_Traslado ..> modelo_inventario_Inventario
+modelo_inventario_Traslado ..> modelo_personas_Administrador
+modelo_inventario_Ubicacion --> modelo_tipos_TipoUbicacion
+modelo_personal_SolicitudCambioTurno --> modelo_personal_Turno
+modelo_personal_SolicitudCambioTurno --> modelo_personas_Administrador
+modelo_personal_SolicitudCambioTurno --> modelo_personas_Empleado
+modelo_personal_SolicitudCambioTurno --> modelo_tipos_EstadoSolicitud
+modelo_personal_Turno --> modelo_personas_Empleado
+modelo_personas_Administrador --|> modelo_personas_Empleado
+modelo_personas_Empleado --> modelo_comercio_CuentaFidelizacion
+modelo_personas_Empleado --|> modelo_personas_Persona
+modelo_personas_Entrenador --> modelo_deportes_Deporte
+modelo_personas_Entrenador --|> modelo_personas_Empleado
+modelo_personas_Fisioterapeuta --|> modelo_personas_Empleado
+modelo_personas_NivelDeportivo --> modelo_deportes_Deporte
+modelo_personas_NivelDeportivo --> modelo_personas_Socio
+modelo_personas_ParticipanteExterno --> modelo_comercio_CuentaFidelizacion
+modelo_personas_ParticipanteExterno --> modelo_deportes_Deporte
+modelo_personas_ParticipanteExterno --|> modelo_personas_Persona
+modelo_personas_Sancion --> modelo_deportes_Deporte
+modelo_personas_Sancion --> modelo_personas_Socio
+modelo_personas_Sancion --> modelo_tipos_TipoSancion
+modelo_personas_Socio --> modelo_actividades_Instalacion
+modelo_personas_Socio --> modelo_comercio_CuentaFidelizacion
+modelo_personas_Socio --> modelo_deportes_Deporte
+modelo_personas_Socio --> modelo_personas_NivelDeportivo
+modelo_personas_Socio --> modelo_personas_Sancion
+modelo_personas_Socio --|> modelo_personas_Persona
+modelo_torneos_EncuentroTorneo --> modelo_torneos_EstadoEncuentro
+modelo_torneos_HistorialTorneo --> modelo_torneos_EncuentroTorneo
+modelo_torneos_HistorialTorneo --> modelo_torneos_InscripcionTorneo
+modelo_torneos_HistorialTorneo --> modelo_torneos_Torneo
+modelo_torneos_HistorialTorneo ..> modelo_personas_Persona
+modelo_torneos_InscripcionTorneo --> modelo_deportes_Equipo
+modelo_torneos_InscripcionTorneo --> modelo_personas_Persona
+modelo_torneos_InscripcionTorneo --> modelo_torneos_ModalidadTorneo
+modelo_torneos_TablaPosicionesTorneo ..> modelo_torneos_TablaPosicionesTorneo_Fila
+modelo_torneos_TablaPosicionesTorneo ..> modelo_torneos_Torneo
+modelo_torneos_Torneo --> modelo_deportes_Deporte
+modelo_torneos_Torneo --> modelo_tipos_Categoria
+modelo_torneos_Torneo --> modelo_torneos_EstadoTorneo
+modelo_torneos_Torneo --> modelo_torneos_HistorialTorneo
+modelo_torneos_Torneo --> modelo_torneos_ModalidadTorneo
+modelo_torneos_Torneo --> modelo_torneos_TipoTorneo
+persistencia_DatosIniciales ..> logica_ClubDeportivo
+persistencia_IPersistenciaClub ..> logica_ClubDeportivo
+persistencia_PersistenciaJson ..> logica_ClubDeportivo
+persistencia_PersistenciaJson ..|> persistencia_IPersistenciaClub
+reportes_IndicadoresDeportivos --> logica_ClubDeportivo
+reportes_IndicadoresDeportivos ..> modelo_deportes_Equipo
+reportes_IndicadoresDeportivos ..> reportes_IndicadoresDeportivos_Resultado
+reportes_IndicadoresDeportivos ..> reportes_IndicadoresDeportivos_Tipo
+@enduml

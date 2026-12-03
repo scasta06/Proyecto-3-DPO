@@ -1,0 +1,600 @@
+@startuml
+hide empty members
+set namespaceSeparator none
+class "consola.AplicacionAdministrador" as consola_AplicacionAdministrador {
+}
+class "consola.AplicacionEmpleado" as consola_AplicacionEmpleado {
+}
+class "consola.AplicacionSocio" as consola_AplicacionSocio {
+}
+class "consola.ConsolaAdministrador" as consola_ConsolaAdministrador {
+}
+abstract class "consola.ConsolaBase" as consola_ConsolaBase {
+}
+class "consola.ConsolaEncuentros" as consola_ConsolaEncuentros {
+}
+class "consola.ConsolaEntrenador" as consola_ConsolaEntrenador {
+}
+class "consola.ConsolaFisioterapeuta" as consola_ConsolaFisioterapeuta {
+}
+class "consola.ConsolaOperaciones" as consola_ConsolaOperaciones {
+}
+class "consola.ConsolaParticipacion" as consola_ConsolaParticipacion {
+}
+class "consola.ConsolaPrincipal" as consola_ConsolaPrincipal {
+}
+class "consola.ConsolaSocio" as consola_ConsolaSocio {
+}
+class "consola.VistaHistorialTorneo" as consola_VistaHistorialTorneo {
+}
+class "excepciones.ClubException" as excepciones_ClubException {
+}
+class "excepciones.InscripcionException" as excepciones_InscripcionException {
+}
+class "excepciones.InventarioException" as excepciones_InventarioException {
+}
+class "excepciones.ParticipacionException" as excepciones_ParticipacionException {
+}
+class "excepciones.ReservaException" as excepciones_ReservaException {
+}
+class "excepciones.TurnoException" as excepciones_TurnoException {
+}
+class "excepciones.VentaException" as excepciones_VentaException {
+}
+class "interfaz.AplicacionDeportiva" as interfaz_AplicacionDeportiva {
+}
+abstract class "interfaz.Formulario" as interfaz_Formulario {
+}
+interface "interfaz.Formulario.Accion" as interfaz_Formulario_Accion {
+}
+class "interfaz.PanelIndicadores" as interfaz_PanelIndicadores {
+}
+class "interfaz.PanelIndicadores.Lienzo" as interfaz_PanelIndicadores_Lienzo {
+}
+class "interfaz.PanelOperaciones" as interfaz_PanelOperaciones {
+}
+class "interfaz.PanelTorneos" as interfaz_PanelTorneos {
+}
+class "logica.ClubDeportivo" as logica_ClubDeportivo {
+}
+class "logica.GestorComercio" as logica_GestorComercio {
+}
+class "logica.GestorCompetencias" as logica_GestorCompetencias {
+}
+class "logica.GestorDeportivo" as logica_GestorDeportivo {
+}
+class "logica.GestorInstalaciones" as logica_GestorInstalaciones {
+}
+class "logica.GestorPersonal" as logica_GestorPersonal {
+}
+class "logica.GestorReportes" as logica_GestorReportes {
+}
+class "logica.GestorTorneos" as logica_GestorTorneos {
+}
+class "logica.GestorUsuarios" as logica_GestorUsuarios {
+}
+class "logica.ReporteVentas" as logica_ReporteVentas {
+}
+abstract class "modelo.actividades.Estadistica" as modelo_actividades_Estadistica {
+}
+class "modelo.actividades.EstadisticaBaloncesto" as modelo_actividades_EstadisticaBaloncesto {
+}
+class "modelo.actividades.EstadisticaFutbol" as modelo_actividades_EstadisticaFutbol {
+}
+class "modelo.actividades.EstadisticaIndividual" as modelo_actividades_EstadisticaIndividual {
+}
+class "modelo.actividades.EstadisticaVoleibol" as modelo_actividades_EstadisticaVoleibol {
+}
+abstract class "modelo.actividades.Evento" as modelo_actividades_Evento {
+}
+class "modelo.actividades.Instalacion" as modelo_actividades_Instalacion {
+}
+abstract class "modelo.actividades.Partido" as modelo_actividades_Partido {
+}
+class "modelo.actividades.PartidoInterno" as modelo_actividades_PartidoInterno {
+}
+class "modelo.actividades.PartidoOficial" as modelo_actividades_PartidoOficial {
+}
+class "modelo.actividades.PartidoPractica" as modelo_actividades_PartidoPractica {
+}
+class "modelo.actividades.RegistroAsistencia" as modelo_actividades_RegistroAsistencia {
+}
+class "modelo.actividades.Reserva" as modelo_actividades_Reserva {
+}
+class "modelo.actividades.SesionEntrenamiento" as modelo_actividades_SesionEntrenamiento {
+}
+class "modelo.comercio.Alergeno" as modelo_comercio_Alergeno {
+}
+class "modelo.comercio.ArticuloDeportivo" as modelo_comercio_ArticuloDeportivo {
+}
+class "modelo.comercio.Bebida" as modelo_comercio_Bebida {
+}
+class "modelo.comercio.BonoTorneo" as modelo_comercio_BonoTorneo {
+}
+class "modelo.comercio.Cafeteria" as modelo_comercio_Cafeteria {
+}
+class "modelo.comercio.CuentaFidelizacion" as modelo_comercio_CuentaFidelizacion {
+}
+class "modelo.comercio.Ingrediente" as modelo_comercio_Ingrediente {
+}
+class "modelo.comercio.ItemVenta" as modelo_comercio_ItemVenta {
+}
+class "modelo.comercio.Mensualidad" as modelo_comercio_Mensualidad {
+}
+abstract class "modelo.comercio.Producto" as modelo_comercio_Producto {
+}
+abstract class "modelo.comercio.PuntoVenta" as modelo_comercio_PuntoVenta {
+}
+class "modelo.comercio.Snack" as modelo_comercio_Snack {
+}
+class "modelo.comercio.SugerenciaProducto" as modelo_comercio_SugerenciaProducto {
+}
+class "modelo.comercio.Tienda" as modelo_comercio_Tienda {
+}
+class "modelo.comercio.Venta" as modelo_comercio_Venta {
+}
+class "modelo.competencias.Competencia" as modelo_competencias_Competencia {
+}
+class "modelo.competencias.EntradaRanking" as modelo_competencias_EntradaRanking {
+}
+class "modelo.competencias.InscripcionCompetencia" as modelo_competencias_InscripcionCompetencia {
+}
+class "modelo.competencias.PosicionCompetencia" as modelo_competencias_PosicionCompetencia {
+}
+class "modelo.competencias.Ranking" as modelo_competencias_Ranking {
+}
+class "modelo.deportes.Academia" as modelo_deportes_Academia {
+}
+class "modelo.deportes.Deporte" as modelo_deportes_Deporte {
+}
+class "modelo.deportes.Equipo" as modelo_deportes_Equipo {
+}
+class "modelo.deportes.InscripcionAcademia" as modelo_deportes_InscripcionAcademia {
+}
+class "modelo.deportes.InscripcionEquipo" as modelo_deportes_InscripcionEquipo {
+}
+class "modelo.inventario.Existencia" as modelo_inventario_Existencia {
+}
+class "modelo.inventario.Inventario" as modelo_inventario_Inventario {
+}
+abstract class "modelo.inventario.MovimientoInventario" as modelo_inventario_MovimientoInventario {
+}
+class "modelo.inventario.Reabastecimiento" as modelo_inventario_Reabastecimiento {
+}
+class "modelo.inventario.Traslado" as modelo_inventario_Traslado {
+}
+class "modelo.inventario.Ubicacion" as modelo_inventario_Ubicacion {
+}
+class "modelo.personal.SolicitudCambioTurno" as modelo_personal_SolicitudCambioTurno {
+}
+class "modelo.personal.Turno" as modelo_personal_Turno {
+}
+class "modelo.personas.Administrador" as modelo_personas_Administrador {
+}
+abstract class "modelo.personas.Empleado" as modelo_personas_Empleado {
+}
+class "modelo.personas.Entrenador" as modelo_personas_Entrenador {
+}
+class "modelo.personas.Fisioterapeuta" as modelo_personas_Fisioterapeuta {
+}
+class "modelo.personas.NivelDeportivo" as modelo_personas_NivelDeportivo {
+}
+class "modelo.personas.ParticipanteExterno" as modelo_personas_ParticipanteExterno {
+}
+abstract class "modelo.personas.Persona" as modelo_personas_Persona {
+}
+class "modelo.personas.Sancion" as modelo_personas_Sancion {
+}
+class "modelo.personas.Socio" as modelo_personas_Socio {
+}
+enum "modelo.tipos.Categoria" as modelo_tipos_Categoria {
+}
+enum "modelo.tipos.ConceptoMensualidad" as modelo_tipos_ConceptoMensualidad {
+}
+enum "modelo.tipos.EstadoAsistencia" as modelo_tipos_EstadoAsistencia {
+}
+enum "modelo.tipos.EstadoCompetencia" as modelo_tipos_EstadoCompetencia {
+}
+enum "modelo.tipos.EstadoPartido" as modelo_tipos_EstadoPartido {
+}
+enum "modelo.tipos.EstadoReserva" as modelo_tipos_EstadoReserva {
+}
+enum "modelo.tipos.EstadoSolicitud" as modelo_tipos_EstadoSolicitud {
+}
+enum "modelo.tipos.FormatoCompetencia" as modelo_tipos_FormatoCompetencia {
+}
+enum "modelo.tipos.ModalidadReserva" as modelo_tipos_ModalidadReserva {
+}
+enum "modelo.tipos.Resultado" as modelo_tipos_Resultado {
+}
+enum "modelo.tipos.Rubro" as modelo_tipos_Rubro {
+}
+enum "modelo.tipos.TipoEstadistica" as modelo_tipos_TipoEstadistica {
+}
+enum "modelo.tipos.TipoSancion" as modelo_tipos_TipoSancion {
+}
+enum "modelo.tipos.TipoUbicacion" as modelo_tipos_TipoUbicacion {
+}
+class "modelo.torneos.EncuentroTorneo" as modelo_torneos_EncuentroTorneo {
+}
+enum "modelo.torneos.EstadoEncuentro" as modelo_torneos_EstadoEncuentro {
+}
+enum "modelo.torneos.EstadoTorneo" as modelo_torneos_EstadoTorneo {
+}
+class "modelo.torneos.HistorialTorneo" as modelo_torneos_HistorialTorneo {
+}
+class "modelo.torneos.InscripcionTorneo" as modelo_torneos_InscripcionTorneo {
+}
+enum "modelo.torneos.ModalidadTorneo" as modelo_torneos_ModalidadTorneo {
+}
+class "modelo.torneos.TablaPosicionesTorneo" as modelo_torneos_TablaPosicionesTorneo {
+}
+class "modelo.torneos.TablaPosicionesTorneo.Fila" as modelo_torneos_TablaPosicionesTorneo_Fila {
+}
+enum "modelo.torneos.TipoTorneo" as modelo_torneos_TipoTorneo {
+}
+class "modelo.torneos.Torneo" as modelo_torneos_Torneo {
+}
+class "persistencia.DatosIniciales" as persistencia_DatosIniciales {
+}
+interface "persistencia.IPersistenciaClub" as persistencia_IPersistenciaClub {
+}
+class "persistencia.PersistenciaJson" as persistencia_PersistenciaJson {
+}
+class "reportes.IndicadoresDeportivos" as reportes_IndicadoresDeportivos {
+}
+enum "reportes.IndicadoresDeportivos.Resultado" as reportes_IndicadoresDeportivos_Resultado {
+}
+enum "reportes.IndicadoresDeportivos.Tipo" as reportes_IndicadoresDeportivos_Tipo {
+}
+consola_ConsolaAdministrador --> modelo_personas_Administrador
+consola_ConsolaAdministrador --|> consola_ConsolaBase
+consola_ConsolaAdministrador ..> logica_ClubDeportivo
+consola_ConsolaAdministrador ..> modelo_torneos_Torneo
+consola_ConsolaBase --> logica_ClubDeportivo
+consola_ConsolaEncuentros --|> consola_ConsolaBase
+consola_ConsolaEncuentros ..> logica_ClubDeportivo
+consola_ConsolaEncuentros ..> modelo_torneos_EncuentroTorneo
+consola_ConsolaEncuentros ..> modelo_torneos_HistorialTorneo
+consola_ConsolaEntrenador --> modelo_personas_Entrenador
+consola_ConsolaEntrenador --|> consola_ConsolaBase
+consola_ConsolaEntrenador ..> logica_ClubDeportivo
+consola_ConsolaFisioterapeuta --> modelo_personas_Fisioterapeuta
+consola_ConsolaFisioterapeuta --|> consola_ConsolaBase
+consola_ConsolaFisioterapeuta ..> logica_ClubDeportivo
+consola_ConsolaOperaciones --> modelo_personas_Persona
+consola_ConsolaOperaciones --|> consola_ConsolaBase
+consola_ConsolaOperaciones ..> logica_ClubDeportivo
+consola_ConsolaOperaciones ..> modelo_actividades_Partido
+consola_ConsolaOperaciones ..> modelo_comercio_Producto
+consola_ConsolaOperaciones ..> modelo_deportes_Deporte
+consola_ConsolaOperaciones ..> modelo_deportes_Equipo
+consola_ConsolaOperaciones ..> modelo_personas_Entrenador
+consola_ConsolaOperaciones ..> modelo_personas_Socio
+consola_ConsolaParticipacion --> modelo_personas_Persona
+consola_ConsolaParticipacion --|> consola_ConsolaBase
+consola_ConsolaParticipacion ..> logica_ClubDeportivo
+consola_ConsolaParticipacion ..> modelo_torneos_Torneo
+consola_ConsolaPrincipal --> logica_ClubDeportivo
+consola_ConsolaPrincipal ..> modelo_personas_Persona
+consola_ConsolaSocio --> modelo_personas_Socio
+consola_ConsolaSocio --|> consola_ConsolaBase
+consola_ConsolaSocio ..> logica_ClubDeportivo
+consola_VistaHistorialTorneo ..> modelo_torneos_Torneo
+excepciones_InscripcionException --|> excepciones_ClubException
+excepciones_InventarioException --|> excepciones_ClubException
+excepciones_ParticipacionException --|> excepciones_ClubException
+excepciones_ReservaException --|> excepciones_ClubException
+excepciones_TurnoException --|> excepciones_ClubException
+excepciones_VentaException --|> excepciones_ClubException
+interfaz_AplicacionDeportiva ..> logica_ClubDeportivo
+interfaz_AplicacionDeportiva ..> modelo_personas_Persona
+interfaz_Formulario --> logica_ClubDeportivo
+interfaz_Formulario --> modelo_personas_Persona
+interfaz_Formulario ..> interfaz_Formulario_Accion
+interfaz_PanelIndicadores --> interfaz_PanelIndicadores_Lienzo
+interfaz_PanelIndicadores --> logica_ClubDeportivo
+interfaz_PanelIndicadores --> modelo_deportes_Equipo
+interfaz_PanelIndicadores --> reportes_IndicadoresDeportivos
+interfaz_PanelIndicadores --> reportes_IndicadoresDeportivos_Tipo
+interfaz_PanelIndicadores_Lienzo --> reportes_IndicadoresDeportivos_Resultado
+interfaz_PanelOperaciones --|> interfaz_Formulario
+interfaz_PanelOperaciones ..> logica_ClubDeportivo
+interfaz_PanelOperaciones ..> modelo_actividades_Partido
+interfaz_PanelOperaciones ..> modelo_deportes_Deporte
+interfaz_PanelOperaciones ..> modelo_deportes_Equipo
+interfaz_PanelOperaciones ..> modelo_personas_Entrenador
+interfaz_PanelOperaciones ..> modelo_personas_Persona
+interfaz_PanelOperaciones ..> modelo_personas_Socio
+interfaz_PanelTorneos --|> interfaz_Formulario
+interfaz_PanelTorneos ..> logica_ClubDeportivo
+interfaz_PanelTorneos ..> modelo_personas_Persona
+interfaz_PanelTorneos ..> modelo_torneos_EncuentroTorneo
+interfaz_PanelTorneos ..> modelo_torneos_HistorialTorneo
+interfaz_PanelTorneos ..> modelo_torneos_Torneo
+logica_ClubDeportivo --> logica_GestorComercio
+logica_ClubDeportivo --> logica_GestorCompetencias
+logica_ClubDeportivo --> logica_GestorDeportivo
+logica_ClubDeportivo --> logica_GestorInstalaciones
+logica_ClubDeportivo --> logica_GestorPersonal
+logica_ClubDeportivo --> logica_GestorReportes
+logica_ClubDeportivo --> logica_GestorTorneos
+logica_ClubDeportivo --> logica_GestorUsuarios
+logica_ClubDeportivo ..> modelo_personas_Persona
+logica_GestorComercio --> logica_GestorUsuarios
+logica_GestorComercio --> modelo_comercio_Alergeno
+logica_GestorComercio --> modelo_comercio_Cafeteria
+logica_GestorComercio --> modelo_comercio_Mensualidad
+logica_GestorComercio --> modelo_comercio_Producto
+logica_GestorComercio --> modelo_comercio_SugerenciaProducto
+logica_GestorComercio --> modelo_comercio_Tienda
+logica_GestorComercio --> modelo_comercio_Venta
+logica_GestorComercio --> modelo_inventario_Inventario
+logica_GestorComercio ..> modelo_comercio_Ingrediente
+logica_GestorComercio ..> modelo_comercio_PuntoVenta
+logica_GestorComercio ..> modelo_comercio_Snack
+logica_GestorComercio ..> modelo_personas_Administrador
+logica_GestorComercio ..> modelo_personas_Empleado
+logica_GestorComercio ..> modelo_personas_Persona
+logica_GestorComercio ..> modelo_personas_Socio
+logica_GestorComercio ..> modelo_tipos_ConceptoMensualidad
+logica_GestorCompetencias --> logica_GestorInstalaciones
+logica_GestorCompetencias --> modelo_competencias_Competencia
+logica_GestorCompetencias ..> modelo_actividades_PartidoOficial
+logica_GestorCompetencias ..> modelo_competencias_InscripcionCompetencia
+logica_GestorCompetencias ..> modelo_deportes_Equipo
+logica_GestorCompetencias ..> modelo_personas_Socio
+logica_GestorDeportivo --> logica_GestorCompetencias
+logica_GestorDeportivo --> logica_GestorInstalaciones
+logica_GestorDeportivo --> modelo_actividades_PartidoInterno
+logica_GestorDeportivo --> modelo_actividades_PartidoPractica
+logica_GestorDeportivo --> modelo_actividades_SesionEntrenamiento
+logica_GestorDeportivo --> modelo_competencias_Ranking
+logica_GestorDeportivo --> modelo_deportes_Academia
+logica_GestorDeportivo --> modelo_deportes_Deporte
+logica_GestorDeportivo --> modelo_deportes_Equipo
+logica_GestorDeportivo ..> modelo_actividades_Estadistica
+logica_GestorDeportivo ..> modelo_actividades_Instalacion
+logica_GestorDeportivo ..> modelo_actividades_Partido
+logica_GestorDeportivo ..> modelo_competencias_EntradaRanking
+logica_GestorDeportivo ..> modelo_deportes_InscripcionAcademia
+logica_GestorDeportivo ..> modelo_deportes_InscripcionEquipo
+logica_GestorDeportivo ..> modelo_personas_Entrenador
+logica_GestorDeportivo ..> modelo_personas_Persona
+logica_GestorDeportivo ..> modelo_personas_Socio
+logica_GestorDeportivo ..> modelo_tipos_EstadoAsistencia
+logica_GestorInstalaciones --> modelo_actividades_Instalacion
+logica_GestorInstalaciones --> modelo_actividades_Reserva
+logica_GestorInstalaciones ..> modelo_deportes_Deporte
+logica_GestorInstalaciones ..> modelo_personas_Socio
+logica_GestorInstalaciones ..> modelo_tipos_ModalidadReserva
+logica_GestorPersonal --> modelo_personal_SolicitudCambioTurno
+logica_GestorPersonal --> modelo_personal_Turno
+logica_GestorPersonal ..> modelo_personas_Administrador
+logica_GestorPersonal ..> modelo_personas_Empleado
+logica_GestorReportes --> logica_GestorComercio
+logica_GestorReportes --> logica_GestorCompetencias
+logica_GestorReportes --> logica_GestorDeportivo
+logica_GestorReportes ..> logica_ReporteVentas
+logica_GestorReportes ..> modelo_actividades_Partido
+logica_GestorReportes ..> modelo_actividades_RegistroAsistencia
+logica_GestorReportes ..> modelo_personas_Socio
+logica_GestorTorneos --> logica_ClubDeportivo
+logica_GestorTorneos --> modelo_comercio_BonoTorneo
+logica_GestorTorneos --> modelo_torneos_Torneo
+logica_GestorTorneos ..> modelo_deportes_Equipo
+logica_GestorTorneos ..> modelo_personas_Persona
+logica_GestorTorneos ..> modelo_torneos_InscripcionTorneo
+logica_GestorUsuarios --> modelo_personas_Persona
+logica_GestorUsuarios ..> modelo_deportes_Deporte
+logica_GestorUsuarios ..> modelo_personas_Empleado
+logica_GestorUsuarios ..> modelo_personas_Entrenador
+logica_GestorUsuarios ..> modelo_personas_Fisioterapeuta
+logica_GestorUsuarios ..> modelo_personas_ParticipanteExterno
+logica_GestorUsuarios ..> modelo_personas_Sancion
+logica_GestorUsuarios ..> modelo_personas_Socio
+logica_GestorUsuarios ..> modelo_tipos_TipoSancion
+logica_ReporteVentas --> modelo_tipos_Rubro
+modelo_actividades_Estadistica --> modelo_actividades_Partido
+modelo_actividades_Estadistica --> modelo_personas_Socio
+modelo_actividades_EstadisticaBaloncesto --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaBaloncesto ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaBaloncesto ..> modelo_personas_Socio
+modelo_actividades_EstadisticaFutbol --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaFutbol ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaFutbol ..> modelo_personas_Socio
+modelo_actividades_EstadisticaIndividual --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaIndividual ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaIndividual ..> modelo_personas_Socio
+modelo_actividades_EstadisticaVoleibol --|> modelo_actividades_Estadistica
+modelo_actividades_EstadisticaVoleibol ..> modelo_actividades_Partido
+modelo_actividades_EstadisticaVoleibol ..> modelo_personas_Socio
+modelo_actividades_Evento --> modelo_actividades_Instalacion
+modelo_actividades_Instalacion --> modelo_actividades_Evento
+modelo_actividades_Instalacion --> modelo_deportes_Deporte
+modelo_actividades_Partido --> modelo_actividades_Estadistica
+modelo_actividades_Partido --> modelo_personas_Socio
+modelo_actividades_Partido --> modelo_tipos_EstadoPartido
+modelo_actividades_Partido --|> modelo_actividades_Evento
+modelo_actividades_Partido ..> modelo_actividades_Instalacion
+modelo_actividades_Partido ..> modelo_deportes_Deporte
+modelo_actividades_Partido ..> modelo_tipos_Resultado
+modelo_actividades_PartidoInterno --> modelo_deportes_Equipo
+modelo_actividades_PartidoInterno --> modelo_personas_Socio
+modelo_actividades_PartidoInterno --|> modelo_actividades_Partido
+modelo_actividades_PartidoInterno ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoInterno ..> modelo_deportes_Deporte
+modelo_actividades_PartidoOficial --> modelo_competencias_Competencia
+modelo_actividades_PartidoOficial --> modelo_competencias_InscripcionCompetencia
+modelo_actividades_PartidoOficial --|> modelo_actividades_Partido
+modelo_actividades_PartidoOficial ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoOficial ..> modelo_deportes_Deporte
+modelo_actividades_PartidoOficial ..> modelo_personas_Socio
+modelo_actividades_PartidoPractica --> modelo_deportes_Deporte
+modelo_actividades_PartidoPractica --> modelo_personas_Persona
+modelo_actividades_PartidoPractica --> modelo_personas_Socio
+modelo_actividades_PartidoPractica --|> modelo_actividades_Partido
+modelo_actividades_PartidoPractica ..> modelo_actividades_Instalacion
+modelo_actividades_PartidoPractica ..> modelo_competencias_Ranking
+modelo_actividades_RegistroAsistencia --> modelo_personas_Socio
+modelo_actividades_RegistroAsistencia --> modelo_tipos_EstadoAsistencia
+modelo_actividades_Reserva --> modelo_personas_Socio
+modelo_actividades_Reserva --> modelo_tipos_EstadoReserva
+modelo_actividades_Reserva --> modelo_tipos_ModalidadReserva
+modelo_actividades_Reserva --|> modelo_actividades_Evento
+modelo_actividades_Reserva ..> modelo_actividades_Instalacion
+modelo_actividades_SesionEntrenamiento --> modelo_actividades_RegistroAsistencia
+modelo_actividades_SesionEntrenamiento --> modelo_deportes_Equipo
+modelo_actividades_SesionEntrenamiento --> modelo_personas_Entrenador
+modelo_actividades_SesionEntrenamiento --> modelo_personas_Socio
+modelo_actividades_SesionEntrenamiento --|> modelo_actividades_Evento
+modelo_actividades_SesionEntrenamiento ..> modelo_actividades_Instalacion
+modelo_actividades_SesionEntrenamiento ..> modelo_tipos_EstadoAsistencia
+modelo_comercio_ArticuloDeportivo --|> modelo_comercio_Producto
+modelo_comercio_ArticuloDeportivo ..> modelo_tipos_Rubro
+modelo_comercio_Bebida --|> modelo_comercio_Producto
+modelo_comercio_Bebida ..> modelo_tipos_Rubro
+modelo_comercio_BonoTorneo --> modelo_personas_Persona
+modelo_comercio_BonoTorneo ..> modelo_comercio_Venta
+modelo_comercio_Cafeteria --|> modelo_comercio_PuntoVenta
+modelo_comercio_Cafeteria ..> modelo_comercio_Producto
+modelo_comercio_Cafeteria ..> modelo_inventario_Ubicacion
+modelo_comercio_Cafeteria ..> modelo_personas_Persona
+modelo_comercio_Ingrediente --> modelo_comercio_Alergeno
+modelo_comercio_ItemVenta --> modelo_comercio_Producto
+modelo_comercio_Mensualidad --> modelo_deportes_Academia
+modelo_comercio_Mensualidad --> modelo_personas_Socio
+modelo_comercio_Mensualidad --> modelo_tipos_ConceptoMensualidad
+modelo_comercio_Mensualidad ..> modelo_tipos_Rubro
+modelo_comercio_Producto ..> modelo_tipos_Rubro
+modelo_comercio_PuntoVenta --> modelo_comercio_Venta
+modelo_comercio_PuntoVenta --> modelo_inventario_Ubicacion
+modelo_comercio_PuntoVenta ..> modelo_comercio_Producto
+modelo_comercio_PuntoVenta ..> modelo_personas_Persona
+modelo_comercio_Snack --> modelo_comercio_Ingrediente
+modelo_comercio_Snack --|> modelo_comercio_Producto
+modelo_comercio_Snack ..> modelo_comercio_Alergeno
+modelo_comercio_Snack ..> modelo_tipos_Rubro
+modelo_comercio_SugerenciaProducto --> modelo_comercio_Producto
+modelo_comercio_SugerenciaProducto --> modelo_personas_Administrador
+modelo_comercio_SugerenciaProducto --> modelo_personas_Empleado
+modelo_comercio_SugerenciaProducto --> modelo_tipos_EstadoSolicitud
+modelo_comercio_Tienda --|> modelo_comercio_PuntoVenta
+modelo_comercio_Tienda ..> modelo_comercio_Producto
+modelo_comercio_Tienda ..> modelo_inventario_Ubicacion
+modelo_comercio_Tienda ..> modelo_personas_Persona
+modelo_comercio_Venta --> modelo_comercio_BonoTorneo
+modelo_comercio_Venta --> modelo_comercio_ItemVenta
+modelo_comercio_Venta --> modelo_comercio_PuntoVenta
+modelo_comercio_Venta --> modelo_personas_Persona
+modelo_comercio_Venta ..> modelo_comercio_Producto
+modelo_comercio_Venta ..> modelo_personas_Empleado
+modelo_competencias_Competencia --> modelo_actividades_PartidoOficial
+modelo_competencias_Competencia --> modelo_competencias_InscripcionCompetencia
+modelo_competencias_Competencia --> modelo_competencias_PosicionCompetencia
+modelo_competencias_Competencia --> modelo_competencias_Ranking
+modelo_competencias_Competencia --> modelo_deportes_Deporte
+modelo_competencias_Competencia --> modelo_tipos_Categoria
+modelo_competencias_Competencia --> modelo_tipos_EstadoCompetencia
+modelo_competencias_Competencia --> modelo_tipos_FormatoCompetencia
+modelo_competencias_Competencia ..> modelo_tipos_Resultado
+modelo_competencias_EntradaRanking --> modelo_personas_Socio
+modelo_competencias_EntradaRanking ..> modelo_actividades_Estadistica
+modelo_competencias_InscripcionCompetencia --> modelo_competencias_Competencia
+modelo_competencias_InscripcionCompetencia --> modelo_deportes_Equipo
+modelo_competencias_InscripcionCompetencia --> modelo_personas_Socio
+modelo_competencias_Ranking --> modelo_actividades_Estadistica
+modelo_competencias_Ranking --> modelo_competencias_EntradaRanking
+modelo_competencias_Ranking --> modelo_deportes_Deporte
+modelo_competencias_Ranking --> modelo_personas_Socio
+modelo_deportes_Academia --> modelo_deportes_Deporte
+modelo_deportes_Academia --> modelo_deportes_InscripcionAcademia
+modelo_deportes_Academia --> modelo_personas_Entrenador
+modelo_deportes_Academia ..> modelo_personas_Socio
+modelo_deportes_Deporte --> modelo_tipos_TipoEstadistica
+modelo_deportes_Deporte ..> modelo_actividades_Estadistica
+modelo_deportes_Deporte ..> modelo_actividades_Partido
+modelo_deportes_Deporte ..> modelo_personas_Socio
+modelo_deportes_Equipo --> modelo_deportes_Deporte
+modelo_deportes_Equipo --> modelo_deportes_InscripcionEquipo
+modelo_deportes_Equipo --> modelo_personas_Entrenador
+modelo_deportes_Equipo --> modelo_personas_Socio
+modelo_deportes_Equipo --> modelo_tipos_Categoria
+modelo_deportes_InscripcionAcademia --> modelo_deportes_Academia
+modelo_deportes_InscripcionAcademia --> modelo_personas_Socio
+modelo_deportes_InscripcionEquipo --> modelo_deportes_Equipo
+modelo_deportes_InscripcionEquipo --> modelo_personas_Socio
+modelo_inventario_Existencia --> modelo_comercio_Producto
+modelo_inventario_Existencia --> modelo_inventario_Ubicacion
+modelo_inventario_Inventario --> modelo_inventario_Existencia
+modelo_inventario_Inventario --> modelo_inventario_MovimientoInventario
+modelo_inventario_Inventario ..> modelo_comercio_Producto
+modelo_inventario_Inventario ..> modelo_inventario_Reabastecimiento
+modelo_inventario_Inventario ..> modelo_inventario_Traslado
+modelo_inventario_Inventario ..> modelo_inventario_Ubicacion
+modelo_inventario_Inventario ..> modelo_personas_Administrador
+modelo_inventario_MovimientoInventario --> modelo_comercio_Producto
+modelo_inventario_MovimientoInventario --> modelo_inventario_Ubicacion
+modelo_inventario_MovimientoInventario --> modelo_personas_Administrador
+modelo_inventario_MovimientoInventario ..> modelo_inventario_Inventario
+modelo_inventario_Reabastecimiento --|> modelo_inventario_MovimientoInventario
+modelo_inventario_Reabastecimiento ..> modelo_comercio_Producto
+modelo_inventario_Reabastecimiento ..> modelo_inventario_Inventario
+modelo_inventario_Reabastecimiento ..> modelo_inventario_Ubicacion
+modelo_inventario_Reabastecimiento ..> modelo_personas_Administrador
+modelo_inventario_Traslado --> modelo_inventario_Ubicacion
+modelo_inventario_Traslado --|> modelo_inventario_MovimientoInventario
+modelo_inventario_Traslado ..> modelo_comercio_Producto
+modelo_inventario_Traslado ..> modelo_inventario_Inventario
+modelo_inventario_Traslado ..> modelo_personas_Administrador
+modelo_inventario_Ubicacion --> modelo_tipos_TipoUbicacion
+modelo_personal_SolicitudCambioTurno --> modelo_personal_Turno
+modelo_personal_SolicitudCambioTurno --> modelo_personas_Administrador
+modelo_personal_SolicitudCambioTurno --> modelo_personas_Empleado
+modelo_personal_SolicitudCambioTurno --> modelo_tipos_EstadoSolicitud
+modelo_personal_Turno --> modelo_personas_Empleado
+modelo_personas_Administrador --|> modelo_personas_Empleado
+modelo_personas_Empleado --> modelo_comercio_CuentaFidelizacion
+modelo_personas_Empleado --|> modelo_personas_Persona
+modelo_personas_Entrenador --> modelo_deportes_Deporte
+modelo_personas_Entrenador --|> modelo_personas_Empleado
+modelo_personas_Fisioterapeuta --|> modelo_personas_Empleado
+modelo_personas_NivelDeportivo --> modelo_deportes_Deporte
+modelo_personas_NivelDeportivo --> modelo_personas_Socio
+modelo_personas_ParticipanteExterno --> modelo_comercio_CuentaFidelizacion
+modelo_personas_ParticipanteExterno --> modelo_deportes_Deporte
+modelo_personas_ParticipanteExterno --|> modelo_personas_Persona
+modelo_personas_Sancion --> modelo_deportes_Deporte
+modelo_personas_Sancion --> modelo_personas_Socio
+modelo_personas_Sancion --> modelo_tipos_TipoSancion
+modelo_personas_Socio --> modelo_actividades_Instalacion
+modelo_personas_Socio --> modelo_comercio_CuentaFidelizacion
+modelo_personas_Socio --> modelo_deportes_Deporte
+modelo_personas_Socio --> modelo_personas_NivelDeportivo
+modelo_personas_Socio --> modelo_personas_Sancion
+modelo_personas_Socio --|> modelo_personas_Persona
+modelo_torneos_EncuentroTorneo --> modelo_torneos_EstadoEncuentro
+modelo_torneos_HistorialTorneo --> modelo_torneos_EncuentroTorneo
+modelo_torneos_HistorialTorneo --> modelo_torneos_InscripcionTorneo
+modelo_torneos_HistorialTorneo --> modelo_torneos_Torneo
+modelo_torneos_HistorialTorneo ..> modelo_personas_Persona
+modelo_torneos_InscripcionTorneo --> modelo_deportes_Equipo
+modelo_torneos_InscripcionTorneo --> modelo_personas_Persona
+modelo_torneos_InscripcionTorneo --> modelo_torneos_ModalidadTorneo
+modelo_torneos_TablaPosicionesTorneo ..> modelo_torneos_TablaPosicionesTorneo_Fila
+modelo_torneos_TablaPosicionesTorneo ..> modelo_torneos_Torneo
+modelo_torneos_Torneo --> modelo_deportes_Deporte
+modelo_torneos_Torneo --> modelo_tipos_Categoria
+modelo_torneos_Torneo --> modelo_torneos_EstadoTorneo
+modelo_torneos_Torneo --> modelo_torneos_HistorialTorneo
+modelo_torneos_Torneo --> modelo_torneos_ModalidadTorneo
+modelo_torneos_Torneo --> modelo_torneos_TipoTorneo
+persistencia_DatosIniciales ..> logica_ClubDeportivo
+persistencia_IPersistenciaClub ..> logica_ClubDeportivo
+persistencia_PersistenciaJson ..> logica_ClubDeportivo
+persistencia_PersistenciaJson ..|> persistencia_IPersistenciaClub
+reportes_IndicadoresDeportivos --> logica_ClubDeportivo
+reportes_IndicadoresDeportivos ..> modelo_deportes_Equipo
+reportes_IndicadoresDeportivos ..> reportes_IndicadoresDeportivos_Resultado
+reportes_IndicadoresDeportivos ..> reportes_IndicadoresDeportivos_Tipo
+@enduml
