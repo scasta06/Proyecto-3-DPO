@@ -146,6 +146,13 @@ public class GestorComercio implements Serializable
         pendientes.remove(v);
         return v;
     }
+    
+    public void cancelarVenta(Venta venta) throws ClubException
+    {
+        validar(pendientes.contains(venta) && !venta.isCerrada(), "Venta desconocida o cerrada");
+        pendientes.remove(venta);
+    }
+    
     private boolean alergenosInformados(Venta v)
     {
         return v.isAlergenosInformados();

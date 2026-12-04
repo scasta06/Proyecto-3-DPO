@@ -36,7 +36,7 @@ public class AplicacionDeportiva {
                     }
                 }
             });
-            ventana.setSize(900, 650);
+            ventana.setSize(1100, 800);
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
         } catch (ClubException e) {
@@ -51,6 +51,16 @@ public class AplicacionDeportiva {
         panel.addTab("Torneos", new PanelTorneos(club, persona));
         if (persona instanceof Administrador)
             panel.addTab("Indicadores deportivos", new PanelIndicadores(club));
+        panel.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
+        if (persona instanceof Administrador) {
+            panel.addTab("Administración", new PanelAdministracion(club, persona));
+            panel.addTab("Indicadores administrativos", new PanelIndicadoresAdministrativos(club));
+        }
+        if (persona instanceof Socio || persona instanceof Administrador)
+            panel.addTab("Reservas", new PanelReservas(club, persona));
+        if (persona instanceof Empleado)
+            panel.addTab("Personal", new PanelPersonal(club, persona));
+        panel.addTab("Comercio", new PanelComercio(club, persona));
         return panel;
     }
 
