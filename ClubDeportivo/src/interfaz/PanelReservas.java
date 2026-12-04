@@ -47,7 +47,8 @@ public class PanelReservas extends VistaGestion {
 
     private void listar() {
         List<Reserva> reservas = visibles();
-        if (reservas.isEmpty()) mostrar("No hay reservas.");
+        mostrar("Total de reservas: " + reservas.size());
+        if (persona instanceof Socio) mostrar("Puntos: " + ((Socio) persona).getCuenta().getPuntos());
         for (Reserva r : reservas) mostrar(nombre(r));
     }
 

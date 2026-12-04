@@ -151,6 +151,41 @@ public class IndicadoresAdministrativosTest {
     }
 
     @Test
+    void ganadorPuedeCanjearElPremioUnaSolaVezTrasReabrir(@TempDir Path temporal) throws Exception {
+        Deporte tenis = club.getGestorDeportivo().getDeportes().stream()
+                .filter(d -> d.getNombre().equals("Tenis")).findFirst().orElseThrow();
+        var torneo = new modelo.torneos.Torneo("COPA", "Copa de tenis", tenis, null, "Intermedio",
+                modelo.torneos.TipoTorneo.RECREATIVO, modelo.torneos.ModalidadTorneo.INDIVIDUAL,
+                hoy.plusDays(10), hoy.plusDays(11), 8, 0);
+        GestorTorneos torneos = club.getGestorTorneos();
+        torneos.registrarTorneo(torneo);
+        torneos.inscribir(club, "COPA", "A", "Primero", List.of(socio), null);
+        torneos.inscribir(club, "COPA", "B", "Segundo", List.of(club.getGestorUsuarios().buscarSocio("S2")), null);
+        torneo.getHistorial().agregarEncuentro(new modelo.torneos.EncuentroTorneo("E", "A", "B",
+                torneo.getFechaInicio().atTime(10, 0)));
+        torneo.iniciar();
+        torneo.getHistorial().registrarVictoria("E", "A", "2-0");
+        torneo.finalizar();
+        torneos.entregarBonos("COPA", 10);
+        BonoTorneo premio = torneos.consultarBonos(socio).get(0);
+        Venta compra = comercio.iniciarVenta(comercio.getTienda(), socio);
+        comercio.agregarProducto(compra, producto("BAL"), 1);
+        compra.aplicarBono(premio);
+        comercio.finalizarVenta(compra, 0, 0);
+        String ruta = temporal.resolve("club.json").toString();
+        new PersistenciaJson().salvar(club, ruta);
+        ClubDeportivo reabierto = new PersistenciaJson().cargar(ruta);
+        Socio ganador = reabierto.getGestorUsuarios().buscarSocio("S1");
+        BonoTorneo guardado = reabierto.getGestorTorneos().consultarBonos(ganador).get(0);
+        Venta registrada = reabierto.getGestorComercio().getVentas(hoy, hoy).get(0);
+        assertSame(guardado, registrada.getBono());
+        assertEquals(107100, registrada.getTotalPagado(), 0.01);
+        assertTrue(guardado.isUsado());
+        Venta segunda = reabierto.getGestorComercio().iniciarVenta(reabierto.getGestorComercio().getTienda(), ganador);
+        assertThrows(ClubException.class, () -> segunda.aplicarBono(guardado));
+    }
+
+    @Test
     void puntosSonMedioDePagoEnLaGrafica() throws Exception {
         socio.getCuenta().acumular(5000);
         Venta venta = comercio.iniciarVenta(comercio.getTienda(), socio);

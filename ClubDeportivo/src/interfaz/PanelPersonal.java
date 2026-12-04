@@ -13,7 +13,9 @@ public class PanelPersonal extends VistaGestion {
         super(club, persona);
         if (!(persona instanceof Empleado)) throw new IllegalArgumentException("Acceso de empleado.");
         boton("Consultar turnos", () -> {
-            for (Turno t : turnos()) mostrar(nombre(t));
+            List<Turno> visibles = turnos();
+            mostrar("Total de turnos: " + visibles.size());
+            for (Turno t : visibles) mostrar(nombre(t));
         });
         boton("Solicitar cambio de turno", this::solicitar);
         boton("Consultar solicitudes", () -> {
