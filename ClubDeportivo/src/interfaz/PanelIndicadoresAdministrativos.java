@@ -27,6 +27,12 @@ public class PanelIndicadoresAdministrativos extends JPanel {
         indicadores = new IndicadoresAdministrativos(club);
         add(seccion("Ingresos sin impuestos", inicioIngresos, finIngresos, rubros, ingresos, true));
         add(seccion("Reservas por instalación", inicioReservas, finReservas, estados, reservas, false));
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentShown(java.awt.event.ComponentEvent evento) {
+                actualizar(true);
+                actualizar(false);
+            }
+        });
         actualizar(true);
         actualizar(false);
     }
@@ -42,6 +48,9 @@ public class PanelIndicadoresAdministrativos extends JPanel {
         controles.add(filtro);
         JButton actualizar = new JButton("Actualizar");
         actualizar.addActionListener(evento -> actualizar(financiera));
+        filtro.addActionListener(evento -> actualizar(financiera));
+        inicio.addActionListener(evento -> actualizar(financiera));
+        fin.addActionListener(evento -> actualizar(financiera));
         controles.add(actualizar);
         panel.setBorder(BorderFactory.createTitledBorder(titulo));
         panel.add(controles, BorderLayout.NORTH);
@@ -67,8 +76,8 @@ public class PanelIndicadoresAdministrativos extends JPanel {
                         indicadores.reservas(inicio, fin, estado));
             }
         } catch (ClubException | java.time.DateTimeException e) {
-            (financiera ? ingresos : reservas).actualizar("Consulta inválida", "", Map.of());
-            JOptionPane.showMessageDialog(this, e.getMessage());
+            String motivo = e instanceof java.time.DateTimeException ? "Escriba las fechas como AAAA-MM-DD." : e.getMessage();
+            (financiera ? ingresos : reservas).actualizar("Consulta inválida", motivo, Map.of());
         }
     }
 }

@@ -19,6 +19,7 @@ public class GraficaBarras extends JPanel {
         this.titulo = titulo;
         this.unidad = unidad;
         this.datos = new LinkedHashMap<>(datos);
+        getAccessibleContext().setAccessibleDescription(titulo + ". " + unidad + " " + datos);
         setPreferredSize(new Dimension(800, Math.max(250, 95 + datos.size() * 52)));
         revalidate();
         repaint();
@@ -36,7 +37,11 @@ public class GraficaBarras extends JPanel {
         dibujo.drawString(unidad, 18, 47);
         double maximo = 0;
         for (double valor : datos.values()) maximo = Math.max(maximo, valor);
-        if (datos.isEmpty() || maximo == 0) {
+        if (datos.isEmpty()) {
+            dibujo.dispose();
+            return;
+        }
+        if (maximo == 0) {
             dibujo.drawString("Sin movimientos en el periodo y filtro seleccionados.", 18, 78);
             dibujo.dispose();
             return;

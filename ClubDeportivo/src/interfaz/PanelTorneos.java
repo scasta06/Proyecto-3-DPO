@@ -426,7 +426,7 @@ class PanelTorneos extends Formulario {
             + "Esta tabla no asigna premios.");
     }
     private void premios() throws ClubException {
-        Torneo torneo = club.getGestorTorneos().buscarTorneo(leerTexto("Código del torneo: "));
+        Torneo torneo = elegirTorneo();
         if (torneo.getTipo() == TipoTorneo.RECREATIVO)
             club.getGestorTorneos().entregarBonos(torneo.getCodigo(), Double.parseDouble(leerTexto("Porcentaje del bono: ")));
         else mostrar(club.getGestorTorneos().entregarPremiosDinero(torneo.getCodigo()));

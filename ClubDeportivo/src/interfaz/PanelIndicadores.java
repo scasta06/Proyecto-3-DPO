@@ -42,18 +42,26 @@ class PanelIndicadores extends JPanel {
         aplicar.addActionListener(e -> actualizar());
         add(filtros, BorderLayout.NORTH);
         add(lienzo, BorderLayout.CENTER);
+        tipo.addActionListener(evento -> actualizar());
+        equipos.addActionListener(evento -> actualizar());
+        desde.addActionListener(evento -> actualizar());
+        hasta.addActionListener(evento -> actualizar());
         addComponentListener(new java.awt.event.ComponentAdapter() {
-            public void componentShown(java.awt.event.ComponentEvent evento) { actualizar(); }
+            public void componentShown(java.awt.event.ComponentEvent evento) { cargarEquipos(); }
         });
+        cargarEquipos();
+    }
+
+    private void cargarEquipos() {
+        Equipo anterior = (Equipo) equipos.getSelectedItem();
+        List<Equipo> disponibles = club.getGestorDeportivo().getEquipos();
+        DefaultComboBoxModel<Equipo> modelo = new DefaultComboBoxModel<>(disponibles.toArray(new Equipo[0]));
+        if (disponibles.contains(anterior)) modelo.setSelectedItem(anterior);
+        equipos.setModel(modelo);
         actualizar();
     }
 
     private void actualizar() {
-        Equipo anterior = (Equipo) equipos.getSelectedItem();
-        List<Equipo> disponibles = club.getGestorDeportivo().getEquipos();
-        equipos.removeAllItems();
-        for (Equipo equipo : disponibles) equipos.addItem(equipo);
-        if (disponibles.contains(anterior)) equipos.setSelectedItem(anterior);
         try {
             LocalDate inicio = LocalDate.parse(desde.getText().trim());
             LocalDate fin = LocalDate.parse(hasta.getText().trim());
@@ -114,8 +122,12 @@ class PanelIndicadores extends JPanel {
                 Point previo = null;
                 for (Map.Entry<LocalDate,Integer> semana : asistencia.entrySet()) {
                     int x = izquierda + (int) (ancho * (double) i / Math.max(1, asistencia.size() - 1));
-                    if (i == 0 || i == asistencia.size() - 1)
-                        g.drawString(semana.getKey().toString(), x - 32, base + 22);
+                    if (i == 0 || i == asistencia.size() - 1) {
+                        String etiqueta = semana.getKey().toString();
+                        int anchoTexto = g.getFontMetrics().stringWidth(etiqueta);
+                        int textoX = Math.min(x - anchoTexto / 2, getWidth() - anchoTexto - 4);
+                        g.drawString(etiqueta, Math.max(0, textoX), base + 22);
+                    }
                     i++;
                     if (semana.getValue() == null) { previo = null; continue; }
                     int y = base - (int) (alto * (double) semana.getValue() / Math.max(1, max));
